@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* ── KrishiMitra Design Tokens ─────────────────────────────────── */
+
+@theme {
+  /* Primary — Plantation Green */
+  --color-plantation-50:  #f4f7f4;
+  --color-plantation-100: #e6ede6;
+  --color-plantation-200: #c7d8c8;
+  --color-plantation-300: #9dba9f;
+  --color-plantation-400: #6d9670;
+  --color-plantation-500: #4a7a4e;
+  --color-plantation-600: #2d5a3d;
+  --color-plantation-700: #274a34;
+  --color-plantation-800: #1e3b2a;
+  --color-plantation-900: #182f22;
+
+  /* Accent — Terracotta */
+  --color-terra-50:  #fdf6ef;
+  --color-terra-100: #fae8d4;
+  --color-terra-200: #f4cfa8;
+  --color-terra-300: #ecae72;
+  --color-terra-400: #e59245;
+  --color-terra-500: #c17817;
+  --color-terra-600: #a8600f;
+  --color-terra-700: #8c4b0f;
+  --color-terra-800: #723c14;
+  --color-terra-900: #5e3214;
+
+  /* Neutral — Bark (warm grays) */
+  --color-bark-50:  #faf9f7;
+  --color-bark-100: #f2f0ec;
+  --color-bark-200: #e5e1da;
+  --color-bark-300: #d2ccc0;
+  --color-bark-400: #b5ac9c;
+  --color-bark-500: #9a8f7d;
+  --color-bark-600: #857868;
+  --color-bark-700: #6e6356;
+  --color-bark-800: #5c5349;
+  --color-bark-900: #4a4339;
+
+  /* Typography */
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+}
+
+/* ── Base ───────────────────────────────────────────────────────── */
+
+body {
+  font-family: var(--font-body);
+  color: #2c2c2c;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+/* ── Focus ring override — plantation green instead of default blue */
+*:focus-visible {
+  outline: 2px solid var(--color-plantation-400);
+  outline-offset: 2px;
+}
+
+/* ── Form inputs: override default focus ring ───────────────────── */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-plantation-400) !important;
+  box-shadow: 0 0 0 3px rgba(109, 150, 112, 0.15);
+  outline: none;
+}

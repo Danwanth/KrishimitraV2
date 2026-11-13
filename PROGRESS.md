@@ -31,12 +31,12 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 5 | C-05 | Backend requirement files and `.env.example` | DONE | venv (Python 3.11.9) + pip install -r requirements-dev.txt; import check -> imports ok | (this commit) | Python 3.11 used, 3.12 not actually installed |
 | 6 | C-06 | Frontend environment file and unused assets | DONE | npm install; npm run build -> built in 276ms | (this commit) | frontend/.env created from example (empty values, H-02) |
 | 7 | C-07 | Continuous integration | DONE | git status shows .github/workflows/ci.yml new | (this commit) | backend CI job fails until B-06 (expected); package-lock.json change from npm install reverted to keep npm ci stable on Linux |
-| 8 | D-01 | HUMAN: create a fresh Supabase project | TODO |  | |  |
-| 9 | D-02 | Extensions, profiles, farms, schemes | TODO |  | |  |
-| 10 | D-03 | Module tables | TODO |  | |  |
-| 11 | D-04 | Row-level security and storage buckets | TODO |  | |  |
-| 12 | D-05 | Seed data | TODO |  | |  |
-| 13 | D-06 | HUMAN: first admin, officer and farmer accounts | TODO |  | |  |
+| 8 | D-01 | HUMAN: create a fresh Supabase project | DONE | project fklsmlpvovcvuhifyiyj created by user; reachable via MCP | (this commit) |  |
+| 9 | D-02 | Extensions, profiles, farms, schemes | DONE | Supabase SQL via MCP execute_sql : profiles columns match plan list | (this commit) | migrations 001-014 were already applied (14 tracked) before the connector was added |
+| 10 | D-03 | Module tables | DONE | Supabase SQL via MCP execute_sql : 16 plan tables; realtime publication on notifications = 1 | (this commit) |  |
+| 11 | D-04 | Row-level security and storage buckets | DONE | Supabase SQL via MCP execute_sql : 15 policies, 0 tables without RLS, 2 private buckets | (this commit) |  |
+| 12 | D-05 | Seed data | DONE | Supabase SQL via MCP execute_sql : disease_catalog 30 rows, government_schemes 5 [DEMO] rows | (this commit) | [DEMO] schemes need real ones (H-05b); catalogue text is draft (H-05) |
+| 13 | D-06 | HUMAN: first admin, officer and farmer accounts | DONE | Supabase SQL via MCP execute_sql : roles admin 1, officer 1, farmer 2 | (this commit) | accounts made with backend/scripts/seed_demo.py (admin API): demo.{farmer,farmer2,officer,admin}@example.com; passwords only in backend/.env |
 | 14 | B-01 | Package skeleton | DONE | python -c import app... -> package ok | (this commit) |  |
 | 15 | B-02 | Settings | DONE | get_settings() with placeholder env vars -> ['http://localhost:5173','http://127.0.0.1:5173'] 5242880 True | (this commit) | verified with in-process placeholder SUPABASE_* (real .env values pending H-02); file = reference copy |
 | 16 | B-03 | Database client, token verification, role guard | DONE | python -c import auth -> auth ok | (this commit) | real token tested in B-10 |
@@ -46,7 +46,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 20 | B-07 | District data and geo helper | DONE | geo check -> 14 (9.85, 76.97) 1.0 | (this commit) |  |
 | 21 | B-08 | Profile router | DONE | LOADED_ROUTERS -> ['profile'] | (this commit) |  |
 | 22 | B-09 | Farms router | DONE | python -m pytest -q -> 2 passed | (this commit) |  |
-| 23 | B-10 | Notifications router and real-token check | WAITING (human) | files added (router + scripts/get_token.py), pytest ok; live real-token check needs H-02/H-04 + D-06 account | (see commit) | |
+| 23 | B-10 | Notifications router and real-token check | DONE | live: /api/me role farmer; POST /api/farms lat 9.85 alt 633; /api/farms count 1; notifications 0/0; no token -> 401; /api/health lists 14 routers | (this commit) |  |
 | 24 | F-01 | Package, environment, constants | DONE | npm run build -> built in | (this commit) | frontend/.env values pending H-02 |
 | 25 | F-02 | API client and endpoint functions | DONE | npm run build -> built in; no 'localhost' in src/api/index.js | (this commit) | src/api.js removal landed in the F-01 fix commit |
 | 26 | F-03 | Auth and farm contexts | DONE | npm run lint -> exit 0, 0 errors, 1 expected warning (set-state-in-effect) | (this commit) |  |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

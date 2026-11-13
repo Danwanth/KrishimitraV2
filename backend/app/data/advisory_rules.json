@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "rules": [
+    {"id": "GEN-01", "crop": "all", "type": "weather", "months": [], "when": {"rain_1d_mm_gte": 115.6}, "severity": "critical", "message": "Very heavy rain is forecast. Postpone fertiliser and pesticide application, clear drainage channels and move harvested produce and inputs to a dry, raised place."},
+    {"id": "GEN-02", "crop": "all", "type": "weather", "months": [], "when": {"risk_level_in": ["high", "severe"]}, "severity": "critical", "message": "Flood or landslide risk for this farm is high. Avoid working near streams and steep slopes and follow KSDMA and district administration instructions."},
+    {"id": "GEN-03", "crop": "all", "type": "weather", "months": [], "when": {"tmax_c_gte": 37}, "severity": "warning", "message": "Very hot days ahead. Irrigate early in the morning or in the evening, mulch plant basins and avoid field work between 11 am and 3 pm."},
+    {"id": "GEN-04", "crop": "all", "type": "weather", "months": [], "when": {"wind_kmh_gte": 50}, "severity": "warning", "message": "Strong wind is forecast. Prop up young plants and heavily bearing trees and secure shade nets and nursery sheds."},
+    {"id": "GEN-05", "crop": "all", "type": "weather", "months": [], "when": {"altitude_m_gte": 600, "rain_3d_mm_gte": 200}, "severity": "critical", "message": "Very heavy rain on hilly land: watch for cracks, new springs and tilting trees, which are landslide warning signs. Keep contour drains open."},
+
+    {"id": "RUB-01", "crop": "rubber", "type": "crop_care", "months": [4, 5], "when": {}, "severity": "info", "message": "Finish pre-monsoon prophylactic spraying against abnormal leaf fall (Phytophthora) before the south-west monsoon starts, following the Rubber Board schedule."},
+    {"id": "RUB-02", "crop": "rubber", "type": "weather", "months": [6, 7, 8, 9], "when": {"rain_3d_mm_gte": 100}, "severity": "warning", "message": "Continuous heavy rain expected. Tap only rain-guarded trees; tapping wet panels spreads black stripe and bark rot. Apply panel protectant as recommended."},
+    {"id": "RUB-03", "crop": "rubber", "type": "crop_care", "months": [1, 2, 3], "when": {}, "severity": "info", "message": "Trees are refoliating after wintering. Check tender leaves for powdery mildew; sulphur dusting is the usual Rubber Board recommendation."},
+    {"id": "RUB-04", "crop": "rubber", "type": "weather", "months": [], "when": {"tmax_c_gte": 36}, "severity": "info", "message": "Protect young rubber from sun scorch: whitewash the brown bark of the stem and mulch the plant basin."},
+
+    {"id": "PEP-01", "crop": "pepper", "type": "crop_care", "months": [5, 6], "when": {}, "severity": "info", "message": "With the onset of monsoon, spray 1% Bordeaux mixture and drench vine basins with copper oxychloride to protect against foot rot (quick wilt)."},
+    {"id": "PEP-02", "crop": "pepper", "type": "weather", "months": [], "when": {"rain_3d_mm_gte": 100}, "severity": "warning", "message": "Heavy rain expected. Open drains so that water does not stand at the vine base; stagnant water spreads Phytophthora foot rot. Remove and burn badly affected vines."},
+    {"id": "PEP-03", "crop": "pepper", "type": "weather", "months": [2, 3, 4, 5], "when": {"rain_7d_mm_lte": 5}, "severity": "info", "message": "Dry spell: mulch the basins, shade young vines and irrigate if water is available."},
+    {"id": "PEP-04", "crop": "pepper", "type": "crop_care", "months": [11, 12, 1], "when": {}, "severity": "info", "message": "Harvest season: pick spikes when one or two berries on the spike turn orange-red."},
+
+    {"id": "CAR-01", "crop": "cardamom", "type": "crop_care", "months": [5, 6], "when": {}, "severity": "info", "message": "Before the monsoon, trash and clean the clumps, regulate shade, open drains and spray 1% Bordeaux mixture against capsule rot (azhukal)."},
+    {"id": "CAR-02", "crop": "cardamom", "type": "weather", "months": [6, 7, 8, 9], "when": {"rain_3d_mm_gte": 100}, "severity": "warning", "message": "Heavy rain favours capsule rot (azhukal) and rhizome rot. Do not allow water to stand around clumps and remove infected capsules and tillers."},
+    {"id": "CAR-03", "crop": "cardamom", "type": "weather", "months": [1, 2, 3, 4], "when": {"rain_7d_mm_lte": 5}, "severity": "info", "message": "Summer dry spell: irrigate at 10-15 day intervals, mulch the base and keep 40-60% shade."},
+    {"id": "CAR-04", "crop": "cardamom", "type": "weather", "months": [], "when": {"wind_kmh_gte": 40}, "severity": "info", "message": "Windy weather: stake tall tillers and check shade trees for weak branches."},
+
+    {"id": "COF-01", "crop": "coffee", "type": "crop_care", "months": [5, 6], "when": {}, "severity": "info", "message": "Give the pre-monsoon 0.5% Bordeaux mixture spray against leaf rust, following the Coffee Board schedule."},
+    {"id": "COF-02", "crop": "coffee", "type": "weather", "months": [2, 3, 4], "when": {"rain_7d_mm_lte": 5}, "severity": "warning", "message": "No blossom showers expected this week. Where water is available, give sprinkler irrigation to bring on and back up flowering."},
+    {"id": "COF-03", "crop": "coffee", "type": "weather", "months": [6, 7, 8, 9], "when": {"rain_3d_mm_gte": 100}, "severity": "warning", "message": "Prolonged wet weather favours black rot and stalk rot. Thin dense shade, remove affected leaves and berries and keep drains open."},
+    {"id": "COF-04", "crop": "coffee", "type": "crop_care", "months": [11, 12, 1, 2], "when": {}, "severity": "info", "message": "Harvest season: pick only ripe red cherries and dry or pulp them the same day."},
+
+    {"id": "TEA-01", "crop": "tea", "type": "weather", "months": [6, 7, 8, 9, 10, 11], "when": {"humidity_pct_gte": 90}, "severity": "warning", "message": "Cool, misty, humid weather favours blister blight on young shoots. Follow the UPASI spray schedule and shorten the plucking round."},
+    {"id": "TEA-02", "crop": "tea", "type": "weather", "months": [1, 2, 3, 4], "when": {"rain_7d_mm_lte": 5}, "severity": "info", "message": "Dry weather: mulch young tea, irrigate where possible and scout for red spider mite on older leaves."},
+    {"id": "TEA-03", "crop": "tea", "type": "weather", "months": [12, 1, 2], "when": {"tmin_c_lte": 5}, "severity": "warning", "message": "Frost risk in valley bottoms. Cover young plants and avoid pruning low-lying fields now."},
+
+    {"id": "NUT-01", "crop": "nutmeg", "type": "weather", "months": [1, 2, 3, 4, 5], "when": {"rain_7d_mm_lte": 5}, "severity": "info", "message": "Nutmeg is sensitive to drought. Irrigate regularly through summer and mulch the basins thickly."},
+    {"id": "NUT-02", "crop": "nutmeg", "type": "weather", "months": [6, 7, 8, 9], "when": {"rain_3d_mm_gte": 100}, "severity": "warning", "message": "Wet weather favours fruit rot and leaf fall. Spray 1% Bordeaux mixture and collect and destroy fallen infected fruits."},
+    {"id": "NUT-03", "crop": "nutmeg", "type": "weather", "months": [], "when": {"wind_kmh_gte": 50}, "severity": "warning", "message": "Nutmeg is shallow rooted. Support heavily bearing trees and check windbreaks before the strong wind arrives."},
+
+    {"id": "COC-01", "crop": "coconut", "type": "crop_care", "months": [5, 6], "when": {}, "severity": "info", "message": "With the first monsoon rains, clean the crowns and apply the first split of fertiliser in the basins."},
+    {"id": "COC-02", "crop": "coconut", "type": "weather", "months": [6, 7, 8, 9, 10], "when": {"rain_3d_mm_gte": 100}, "severity": "warning", "message": "Continuous rain favours bud rot. Inspect the spindle leaf; where rot is seen, clean the infected tissue and apply Bordeaux paste."},
+    {"id": "COC-03", "crop": "coconut", "type": "weather", "months": [1, 2, 3, 4, 5], "when": {"rain_7d_mm_lte": 5}, "severity": "info", "message": "Dry spell: irrigate the basins, mulch with coconut leaves or husk and shade newly planted seedlings."}
+  ]
+}

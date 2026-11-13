@@ -1,38 +1,19 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
-
-const NAV_ITEMS = [
-  {
-    to: "/app/crops",
-    label: "Crop Recommendation",
-  },
-  {
-    to: "/app/disease",
-    label: "Disease Prediction",
-  },
-  {
-    to: "/app/schemes",
-    label: "Government Schemes",
-  },
-  {
-    to: "/app/weather",
-    label: "Rainfall / Weather",
-  },
-  {
-    to: "/app/wildlife",
-    label: "Animal Detection",
-  },
-];
+import FarmSwitcher from "../components/common/FarmSwitcher";
+import NotificationBell from "../components/common/NotificationBell";
+import { useAuth } from "../context/AuthContext";
+import { navForRole } from "./navItems";
 
 export default function DashboardLayout() {
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const stored = localStorage.getItem("krishimitra_user");
-  const user = stored ? JSON.parse(stored) : { name: "Farmer" };
+  const { profile, role, signOut } = useAuth();
+  const user = { name: profile?.name || "Farmer", region: profile?.district || profile?.region };
 
-  const handleLogout = () => {
-    localStorage.removeItem("krishimitra_user");
+  const handleLogout = async () => {
+    await signOut();
     navigate("/");
   };
 
@@ -89,19 +70,15 @@ export default function DashboardLayout() {
 
 
         {/* User */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
 
-          <div className="text-right hidden sm:block">
-            <p className="text-sm font-medium">
-              {user.name}
-            </p>
+          <FarmSwitcher />
+          <NotificationBell />
 
-            {user.region && (
-              <p className="text-xs text-green-300">
-                {user.region}
-              </p>
-            )}
-          </div>
+          <NavLink to="/app/profile" className="text-right hidden sm:block hover:opacity-80">
+            <p className="text-sm font-medium">{user.name}</p>
+            {user.region && <p className="text-xs text-green-300">{user.region}</p>}
+          </NavLink>
 
           <button
             onClick={handleLogout}
@@ -149,40 +126,33 @@ export default function DashboardLayout() {
         >
 
           {/* Navigation */}
-          <nav className="flex-1 px-4 py-6">
+          <nav className="flex-1 px-4 py-6 overflow-y-auto">
 
-            <p className="px-3 mb-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-              Modules
-            </p>
-
-            <div className="space-y-1">
-
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setSidebarOpen(false)}
-                  className={({ isActive }) =>
-                    `
-                    flex items-center
-                    px-3 py-3
-                    rounded-lg
-                    text-sm
-                    font-medium
-                    transition-all
-                    ${
-                      isActive
-                        ? "bg-green-50 text-green-800 border-l-4 border-green-700"
-                        : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
-                    }
-                    `
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-
-            </div>
+            {navForRole(role).map((section) => (
+              <div key={section.title} className="mb-5">
+                <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                  {section.title}
+                </p>
+                <div className="space-y-1">
+                  {section.items.map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setSidebarOpen(false)}
+                      className={({ isActive }) =>
+                        `flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                          isActive
+                            ? "bg-green-50 text-green-800 border-l-4 border-green-700"
+                            : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+                        }`
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            ))}
 
           </nav>
 

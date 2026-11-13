@@ -52,7 +52,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 26 | F-03 | Auth and farm contexts | DONE | npm run lint -> exit 0, 0 errors, 1 expected warning (set-state-in-effect) | (this commit) |  |
 | 27 | F-04 | State views and guards | DONE | npm run lint -> exit 0, 0 errors | (this commit) |  |
 | 28 | F-05 | Notifications hook, bell, farm switcher | DONE | npm run lint -> exit 0, 0 errors | (this commit) |  |
-| 29 | F-06 | Role-based layout | TODO |  | |  |
+| 29 | F-06 | Role-based layout | DONE | Select-String krishimitra_user in DashboardLayout.jsx -> no matches; lint exit 0 | (this commit) |  |
 | 30 | F-07 | Stub pages, routes, providers | TODO |  | |  |
 | 31 | F-08 | Installable PWA | TODO |  | |  |
 | 32 | P-01 | Farms page | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

@@ -1,52 +1,84 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { acknowledgeEvent, listCameras, listWildlifeEvents } from "../api";
+import { EmptyState, ErrorState, LoadingState } from "../components/common/StateViews";
+import { useFarm } from "../context/FarmContext";
+import { ANIMALS } from "../lib/constants";
+
+const animalLabel = (v) => ANIMALS.find((a) => a.value === v)?.label || v;
+const DANGEROUS = ["elephant", "wild_boar"];
+const STATUS_STYLES = { active: "bg-green-100 text-green-800", offline: "bg-red-100 text-red-800", inactive: "bg-gray-100 text-gray-600" };
+
 export default function WildlifePage() {
+  const { farm } = useFarm();
+  const queryClient = useQueryClient();
+  const [animal, setAnimal] = useState("");
+  const cameras = useQuery({ queryKey: ["cameras", farm.id], queryFn: () => listCameras(farm.id) });
+  const events = useQuery({
+    queryKey: ["wildlife-events", farm.id, animal],
+    queryFn: () => listWildlifeEvents(farm.id, animal || undefined),
+    refetchInterval: 30000,                                   // history refreshes by itself every 30 s
+  });
+  const acknowledge = useMutation({
+    mutationFn: acknowledgeEvent,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["wildlife-events", farm.id] }),
+  });
+
   return (
-    <>
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Animal Detection</h1>
-        <p className="text-sm text-gray-500 mt-1">
-          YOLOv8-powered wildlife detection and intrusion alerts for plantations.
-        </p>
+    <div className="max-w-6xl mx-auto space-y-6">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">Wildlife Alerts</h1>
+          <p className="text-sm text-gray-500 mt-1">Animals detected by the cameras of {farm.name}.</p>
+        </div>
+        <Link to="/app/wildlife/cameras" className="bg-green-700 hover:bg-green-800 text-white text-sm font-medium px-4 py-2 rounded-lg shrink-0">Cameras</Link>
       </div>
 
-      <div className="bg-white rounded-2xl shadow p-10 text-center">
-        <p className="text-6xl mb-5">🐘</p>
-        <h2 className="text-xl font-semibold text-gray-700 mb-2">
-          Coming Soon
-        </h2>
-        <p className="text-gray-500 text-sm max-w-md mx-auto mb-6">
-          This module will use computer vision (YOLOv8) to detect elephants,
-          wild boar, and other animals near plantation boundaries, sending
-          real-time alerts to farmers.
-        </p>
+      {cameras.isSuccess && (
+        <div className="flex flex-wrap gap-2">
+          {cameras.data.cameras.length === 0 && <p className="text-sm text-gray-500">No camera registered for this farm yet.</p>}
+          {cameras.data.cameras.map((c) => (
+            <span key={c.id} className={`text-xs font-medium px-3 py-1 rounded-full ${STATUS_STYLES[c.status]}`}>{c.name}: {c.status}</span>
+          ))}
+        </div>
+      )}
 
-        {/* Mock preview */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto">
-          {[
-            { label: "Species Tracked", value: "6", sub: "Elephant, Boar, Deer…" },
-            { label: "Alerts Today", value: "0", sub: "No intrusions" },
-            { label: "Camera Feeds", value: "—", sub: "Not connected" },
-          ].map((card) => (
-            <div
-              key={card.label}
-              className="bg-orange-50 rounded-xl p-4 border border-orange-100"
-            >
-              <p className="text-xs text-orange-500 font-medium uppercase tracking-wide">
-                {card.label}
-              </p>
-              <p className="text-lg font-bold text-orange-800 mt-1">{card.value}</p>
-              <p className="text-[11px] text-orange-400 mt-0.5">{card.sub}</p>
+      <div className="flex gap-2 overflow-x-auto">
+        {[{ value: "", label: "All animals" }, ...ANIMALS].map((a) => (
+          <button key={a.value} onClick={() => setAnimal(a.value)}
+            className={`text-sm px-3 py-1.5 rounded-full border shrink-0 ${animal === a.value ? "bg-green-700 text-white border-green-700" : "bg-white text-gray-600 border-gray-300"}`}>
+            {a.label}
+          </button>
+        ))}
+      </div>
+
+      {events.isLoading && <LoadingState label="Loading detections" />}
+      {events.isError && <ErrorState message={events.error.message} onRetry={events.refetch} />}
+      {events.isSuccess && events.data.events.length === 0 && (
+        <EmptyState title="No animals detected" hint="When a camera confirms an elephant, wild boar, monkey or deer, the snapshot appears here and you get an alert." />
+      )}
+      {events.isSuccess && events.data.events.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {events.data.events.map((e) => (
+            <div key={e.id} className={`bg-white border rounded-xl overflow-hidden ${!e.acknowledged && DANGEROUS.includes(e.animal) ? "border-red-400" : "border-gray-200"}`}>
+              {e.image_url ? <img src={e.image_url} alt={`${animalLabel(e.animal)} snapshot`} loading="lazy" className="w-full h-44 object-cover bg-gray-100" />
+                : <div className="w-full h-44 bg-gray-100 flex items-center justify-center text-xs text-gray-400">No snapshot</div>}
+              <div className="p-4">
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold text-gray-800">{animalLabel(e.animal)}</p>
+                  <span className="text-xs text-gray-500">{Math.round(e.confidence * 100)}% · {e.frames_confirmed} frames</span>
+                </div>
+                <p className="text-xs text-gray-500 mt-1">{new Date(e.detected_at).toLocaleString("en-IN")} · {e.cameras?.name || "Camera"}</p>
+                {e.acknowledged ? <p className="text-xs text-green-700 mt-3">Seen</p> : (
+                  <button onClick={() => acknowledge.mutate(e.id)} disabled={acknowledge.isPending}
+                    className="mt-3 w-full border border-gray-300 text-sm font-medium py-1.5 rounded-lg hover:bg-gray-50">Mark as seen</button>
+                )}
+              </div>
             </div>
           ))}
         </div>
-
-        <div className="mt-8 inline-flex items-center gap-2 text-xs text-gray-400 bg-gray-100 px-3 py-1.5 rounded-full">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-          </span>
-          Under development by teammate
-        </div>
-      </div>
-    </>
+      )}
+    </div>
   );
 }

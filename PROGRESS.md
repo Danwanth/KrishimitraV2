@@ -76,11 +76,11 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 50 | M-01 | Disease model loader | DONE | model_info() -> available False, 'No disease model files found' (expected before ML-01) | (this commit) |  |
 | 51 | M-02 | Disease router | DONE | 'disease' in LOADED_ROUTERS -> True | (this commit) |  |
 | 52 | M-03 | Officer router and disease flow test | DONE | python -m pytest -q -> 12 passed | (this commit) | live check needs ML-01 model + token |
-| 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | TODO |  | |  |
+| 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | IN PROGRESS | Disease page + DiseaseResult (reference) in; build ok, lint exit 0. P-10 history, P-11 review queue pages not written; browser check pending | (this commit) | |
 | 54 | M-05 | YOLOv8 ONNX inference helper | DONE | synthetic tensor -> (1, 3, 640, 640) [elephant 0.9 box 540,280,740,440] | (this commit) |  |
 | 55 | M-06 | Wildlife router | DONE | python -m pytest -q -> 13 passed | (this commit) | live check needs DB |
 | 56 | M-07 | Edge detector | IN PROGRESS | files + edge/.venv done; stock COCO yolov8n.onnx exported (edge/models, backend/models/wildlife; not committed). Backend photo check via yolo_onnx.detect: real elephant photo -> elephant 0.92, blank image -> []. NOT yet run: detector.py loop, event POST, outbox retry (need Supabase DB + camera key) | (see commit) | |
-| 57 | M-08 / P-12, P-13 | Cameras and Wildlife Alerts pages | TODO |  | |  |
+| 57 | M-08 / P-12, P-13 | Cameras and Wildlife Alerts pages | IN PROGRESS | Wildlife Alerts page (reference) in; build ok, lint exit 0. P-12 Cameras page (spec only) not written | (this commit) | |
 | 58 | S-01 | Embeddings service | DONE | live fastembed check -> 384 [0.48 -0.05] (related pair > unrelated) | (this commit) | model downloaded OK; not yet measured on Render memory |
 | 59 | S-02 | Forum router | DONE | python -m pytest -q -> 14 passed | (this commit) |  |
 | 60 | S-03 | Booking scheduler | DONE | pytest tests/test_booking_scheduler.py -> 1 passed | (this commit) |  |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

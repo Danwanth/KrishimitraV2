@@ -1,0 +1,164 @@
+﻿# KrishiMitra v2 Build Progress
+_Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-02 · pytest: not run yet_
+
+## At a glance
+| Phase | Steps | Done / total | Status |
+|---|---|---|---|
+| Cleanup C | C-01..C-07 | 1 / 7 | IN PROGRESS |
+| Database D | D-01..D-06 | 0 / 6 | TODO (needs H-03) |
+| Backend core B | B-01..B-10 | 0 / 10 | TODO |
+| Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 0 / 12 | TODO |
+| Weather W | W-01..W-07 | 0 / 7 | TODO |
+| Plantation A | A-01..A-07 | 0 / 7 | TODO |
+| Monitoring M | M-01..M-08 | 0 / 8 | TODO |
+| Services S | S-01..S-08 | 0 / 8 | TODO |
+| ML | ML-01..ML-05 | 0 / 5 | TODO |
+| Hardening | X-01, X-02 | 0 / 2 | TODO |
+| Deployment | X-03..X-06 | 0 / 4 | TODO |
+| Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
+
+## Next up
+- Claude: C-02 (remove duplicate model files + tracked bytecode), C-03, C-04 (ignore files, delete tomato model), C-05..C-07; start ML-01/ML-02 dataset search and ML env (ml/.venv)
+- Waiting on humans: H-01 (Python 3.12) before C-05; H-03/H-04 (Supabase) before D-02; H-07a/H-07b dataset keys
+
+## Step log
+| # | Step | Title | Status | Verified by (command -> result) | Commit | Notes |
+|---|---|---|---|---|---|---|
+| 1 | C-01 | Create the working branch | DONE | git branch --show-current -> v2-rebuild | | branch v2-rebuild created from main c2d81d3; repo initialised from KRISHIMITRAv2.bundle |
+| 2 | C-02 | Remove duplicate model files and tracked bytecode | TODO |  | |  |
+| 3 | C-03 | Add ignore files | TODO |  | |  |
+| 4 | C-04 | Delete the old tomato model | TODO |  | |  |
+| 5 | C-05 | Backend requirement files and `.env.example` | TODO |  | |  |
+| 6 | C-06 | Frontend environment file and unused assets | TODO |  | |  |
+| 7 | C-07 | Continuous integration | TODO |  | |  |
+| 8 | D-01 | HUMAN: create a fresh Supabase project | TODO |  | |  |
+| 9 | D-02 | Extensions, profiles, farms, schemes | TODO |  | |  |
+| 10 | D-03 | Module tables | TODO |  | |  |
+| 11 | D-04 | Row-level security and storage buckets | TODO |  | |  |
+| 12 | D-05 | Seed data | TODO |  | |  |
+| 13 | D-06 | HUMAN: first admin, officer and farmer accounts | TODO |  | |  |
+| 14 | B-01 | Package skeleton | TODO |  | |  |
+| 15 | B-02 | Settings | TODO |  | |  |
+| 16 | B-03 | Database client, token verification, role guard | TODO |  | |  |
+| 17 | B-04 | Shared helpers and notifications | TODO |  | |  |
+| 18 | B-05 | Application entry point; delete old backend files | TODO |  | |  |
+| 19 | B-06 | Test harness | TODO |  | |  |
+| 20 | B-07 | District data and geo helper | TODO |  | |  |
+| 21 | B-08 | Profile router | TODO |  | |  |
+| 22 | B-09 | Farms router | TODO |  | |  |
+| 23 | B-10 | Notifications router and real-token check | TODO |  | |  |
+| 24 | F-01 | Package, environment, constants | TODO |  | |  |
+| 25 | F-02 | API client and endpoint functions | TODO |  | |  |
+| 26 | F-03 | Auth and farm contexts | TODO |  | |  |
+| 27 | F-04 | State views and guards | TODO |  | |  |
+| 28 | F-05 | Notifications hook, bell, farm switcher | TODO |  | |  |
+| 29 | F-06 | Role-based layout | TODO |  | |  |
+| 30 | F-07 | Stub pages, routes, providers | TODO |  | |  |
+| 31 | F-08 | Installable PWA | TODO |  | |  |
+| 32 | P-01 | Farms page | TODO |  | |  |
+| 33 | P-02 | Profile page | TODO |  | |  |
+| 34 | P-03 | Notifications page | TODO |  | |  |
+| 35 | P-20 | Users and Roles page (admin) | TODO |  | |  |
+| 36 | W-01 | Risk engine | TODO |  | |  |
+| 37 | W-02 | Weather client | TODO |  | |  |
+| 38 | W-03 | Forecast model loader | TODO |  | |  |
+| 39 | W-04 | Farm context | TODO |  | |  |
+| 40 | W-05 | Alert jobs | TODO |  | |  |
+| 41 | W-06 | Weather router | TODO |  | |  |
+| 42 | W-07 / P-04 | Weather page | TODO |  | |  |
+| 43 | A-01 | Crop data, rule base, rule engine | TODO |  | |  |
+| 44 | A-02 | Advisory router | TODO |  | |  |
+| 45 | A-03 / P-05, P-06 | Crop Recommendation and Farm Advisory pages | TODO |  | |  |
+| 46 | A-04 | Scheme recommender service | TODO |  | |  |
+| 47 | A-05 | Schemes router | TODO |  | |  |
+| 48 | A-06 / P-07 | Schemes page with recommendations | TODO |  | |  |
+| 49 | A-07 / P-08 | Manage Schemes page | TODO |  | |  |
+| 50 | M-01 | Disease model loader | TODO |  | |  |
+| 51 | M-02 | Disease router | TODO |  | |  |
+| 52 | M-03 | Officer router and disease flow test | TODO |  | |  |
+| 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | TODO |  | |  |
+| 54 | M-05 | YOLOv8 ONNX inference helper | TODO |  | |  |
+| 55 | M-06 | Wildlife router | TODO |  | |  |
+| 56 | M-07 | Edge detector | TODO |  | |  |
+| 57 | M-08 / P-12, P-13 | Cameras and Wildlife Alerts pages | TODO |  | |  |
+| 58 | S-01 | Embeddings service | TODO |  | |  |
+| 59 | S-02 | Forum router | TODO |  | |  |
+| 60 | S-03 | Booking scheduler | TODO |  | |  |
+| 61 | S-04 | Equipment and bookings router | TODO |  | |  |
+| 62 | S-05 | News | TODO |  | |  |
+| 63 | S-06 | Dashboard router | TODO |  | |  |
+| 64 | S-07 | Jobs router, re-embedding script | TODO |  | |  |
+| 65 | S-08 / P-14 to P-19 | Forum, post, Equipment, My Equipment, News, Home pages | TODO |  | |  |
+| any time | ML-01 | Plantation disease CNN | TODO |  | |  |
+| any time | ML-02 | YOLOv8 wildlife detector | TODO |  | |  |
+| after W-01 | ML-03 | Rain LSTM | TODO |  | |  |
+| after ML-03 | ML-04 | Flood Random Forest | TODO |  | |  |
+| after S-02 | ML-05 | Sentence-BERT search evaluation | TODO |  | |  |
+| 66 | X-01 | Full verification pass | TODO |  | |  |
+| 67 | X-02 | End-to-end demo rehearsal | TODO |  | |  |
+| 68 | X-03 | README | TODO |  | |  |
+| 69 | X-04 | Deploy backend (Render) | TODO |  | |  |
+| 70 | X-05 | Deploy frontend (Vercel) | TODO |  | |  |
+| 71 | X-06 | Scheduled jobs | TODO |  | |  |
+| 72+ | E-01 to E-09 | Expo mobile app | SKIPPED |  | | later phase (Expo) |
+
+## Human tasks
+| ID | Task | Needed before | Status | Notes |
+|---|---|---|---|---|
+| H-01 | Install tools (Python 3.12, Node 22, Git, VC++ redist) | C-05 | TODO | Python 3.10.11 found on this laptop, 3.12 needed for backend venv |
+| H-02 | Keys into .env files | B-02, F-01, B-10 | TODO |  |
+| H-03 | Create fresh Supabase project (D-01) | D-02 | TODO |  |
+| H-04 | Run SQL migrations 001-014 and seeds (or give SUPABASE_DB_URL) | B-10 | TODO |  |
+| H-05 | Verify agronomy text (KAU PoP) | final evaluation | TODO | Draft text is NOT verified |
+| H-05b | Replace [DEMO] schemes with real ones | final evaluation | TODO |  |
+| H-06 | Create role accounts (D-06) | B-10, F-07 | TODO | may be automated by seed_demo.py |
+| H-07a | Disease dataset (Kaggle kaggle.json if needed) | ML-01 | TODO |  |
+| H-07b | Wildlife dataset (Roboflow API key in ml/.env) | ML-02 | TODO |  |
+| H-07c | Forum eval set (drafted by Claude, human confirm) | ML-05 | TODO |  |
+| H-08 | News feeds: confirm URLs and terms | S-05 | TODO |  |
+| H-09 | Flood events CSV confirmation | ML-04 (optional) | TODO |  |
+| H-10 | Camera / edge device choice | M-07 | TODO |  |
+| H-13 | App icons 192/512 px | F-08 | TODO |  |
+| H-14 | Secret hygiene | deployment | TODO |  |
+| H-15 | Demo preparation | X-02 | TODO |  |
+| H-16 | Confirm free-tier limits | X-04 | TODO |  |
+| H-17 | Hosting accounts: Render, Vercel, GitHub secrets | X-04 | TODO |  |
+| H-18 | Expo push | E-09 | SKIPPED | later phase |
+
+## ML models
+| Package | Data (source, licence, images per class) | Trained where | Metrics vs target | Files in repo | Served (health flag / API check) | Status |
+|---|---|---|---|---|---|---|
+| ML-01 Disease CNN | - | - | - | - | - | TODO |
+| ML-02 YOLOv8n | - | - | - | - | - | TODO |
+| ML-03 Rain LSTM | - | - | - | - | - | TODO |
+| ML-04 Flood RF | - | - | - | - | - | TODO |
+| ML-05 Sentence-BERT | - | - | - | - | - | TODO |
+
+Hardware: NVIDIA GeForce RTX 4060 Laptop GPU detected (CUDA training possible locally).
+
+## Demo readiness (X-02 script, rows 1-14)
+| Row | What it shows | Works locally | Works on public URL | Notes |
+|---|---|---|---|---|
+(rows to be filled from 11-alerts-security-testing.md section 3.4 at step X-02)
+
+## Deployment
+Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var names set: -
+
+## Repo differences found vs plan §2
+- Working folder had no .git; repo was rebuilt from KRISHIMITRAv2.bundle (main = c2d81d3, 2 commits, matches the plan). Text files match the bundle; a few image/svg files in the loose copy had been corrupted by CRLF conversion and were restored from git. No teammate edits were overwritten.
+- Local copy had backend/__pycache__ deleted already (C-02 removes it from git anyway).
+- Untracked extra file: KRISHIMITRAv2_FUNCTIONS.md (team roadmap doc, left untracked and untouched).
+- Local machine: Python 3.10.11 on PATH (plan wants 3.12 for backend); Node 22.14; git 2.52; no gh/vercel/psql CLIs found.
+
+## Deviations from the plan
+| Date | Step | Change | Reason |
+|---|---|---|---|
+| 2026-11-13 | setup | Repo root is Desktop\krishimitra\KRISHIMITRAv2 with git initialised from the bundle; origin remote set to the GitHub URL in KRISHIMITRAv2_FUNCTIONS.md (no push yet) | no .git existed |
+
+## Failure reports
+(none)
+
+## Session log
+| Date | Steps completed | Notes |
+|---|---|---|
+| 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |

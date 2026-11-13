@@ -1,0 +1,17 @@
+# OPTIONAL. The project runs without Docker (see 12-deployment.md, section 1).
+services:
+  backend:
+    build: { context: ./backend }
+    env_file: ./backend/.env
+    environment:
+      CORS_ORIGINS: http://localhost:5173
+    ports: ["8000:8000"]
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY}
+        VITE_API_BASE_URL: http://localhost:8000
+    ports: ["5173:80"]
+    depends_on: [backend]

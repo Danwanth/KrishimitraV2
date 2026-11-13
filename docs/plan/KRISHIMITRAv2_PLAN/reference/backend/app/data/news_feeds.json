@@ -1,0 +1,15 @@
+{
+  "feeds": [
+    {"source": "The Hindu - Agriculture", "url": "https://www.thehindu.com/sci-tech/agriculture/feeder/default.rss"},
+    {"source": "The Hindu - Kerala", "url": "https://www.thehindu.com/news/national/kerala/feeder/default.rss"},
+    {"source": "Down To Earth - Agriculture", "url": "https://www.downtoearth.org.in/rss/agriculture"}
+  ],
+  "relevance_keywords": ["farm", "farmer", "agricultur", "plantation", "rubber", "pepper", "cardamom", "coffee", "tea ", "nutmeg", "coconut", "crop", "monsoon", "rain", "flood", "landslide", "krishi", "subsidy", "wild boar", "elephant", "spices board", "horticultur"],
+  "categories": {
+    "weather": ["rain", "monsoon", "flood", "landslide", "imd", "cyclone", "heat", "drought", "weather"],
+    "wildlife": ["elephant", "wild boar", "tiger", "leopard", "monkey", "wildlife", "human-animal", "forest department"],
+    "scheme": ["scheme", "subsidy", "pm-kisan", "insurance", "loan", "grant", "compensation", "msp", "support price"],
+    "market": ["price", "market", "export", "auction", "tariff", "demand"],
+    "pest": ["disease", "pest", "blight", "rot", "fungus", "virus", "outbreak"]
+  }
+}

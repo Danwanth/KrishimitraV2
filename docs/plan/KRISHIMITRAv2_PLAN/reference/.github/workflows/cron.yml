@@ -1,0 +1,19 @@
+# Wakes the backend and runs the periodic jobs. Needs two repository secrets:
+#   API_BASE_URL  (for example https://krishimitra-api.onrender.com)   and   CRON_SECRET
+name: cron
+on:
+  schedule:
+    - cron: "15 */3 * * *"      # every 3 hours (UTC)
+  workflow_dispatch:
+jobs:
+  run-jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake the service (free hosts sleep)
+        run: curl -fsS --retry 5 --retry-delay 20 --max-time 90 "${{ secrets.API_BASE_URL }}/api/health"
+      - name: Weather alerts
+        run: curl -fsS --max-time 300 -X POST -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}" "${{ secrets.API_BASE_URL }}/api/jobs/run/weather_alerts"
+      - name: News refresh
+        run: curl -fsS --max-time 300 -X POST -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}" "${{ secrets.API_BASE_URL }}/api/jobs/run/news_refresh"
+      - name: Camera offline check
+        run: curl -fsS --max-time 120 -X POST -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}" "${{ secrets.API_BASE_URL }}/api/jobs/run/camera_offline"

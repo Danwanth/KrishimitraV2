@@ -75,7 +75,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 49 | A-07 / P-08 | Manage Schemes page | TODO |  | |  |
 | 50 | M-01 | Disease model loader | DONE | model_info() -> available False, 'No disease model files found' (expected before ML-01) | (this commit) |  |
 | 51 | M-02 | Disease router | DONE | 'disease' in LOADED_ROUTERS -> True | (this commit) |  |
-| 52 | M-03 | Officer router and disease flow test | TODO |  | |  |
+| 52 | M-03 | Officer router and disease flow test | DONE | python -m pytest -q -> 12 passed | (this commit) | live check needs ML-01 model + token |
 | 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | TODO |  | |  |
 | 54 | M-05 | YOLOv8 ONNX inference helper | TODO |  | |  |
 | 55 | M-06 | Wildlife router | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

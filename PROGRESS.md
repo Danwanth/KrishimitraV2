@@ -54,7 +54,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 28 | F-05 | Notifications hook, bell, farm switcher | DONE | npm run lint -> exit 0, 0 errors | (this commit) |  |
 | 29 | F-06 | Role-based layout | DONE | Select-String krishimitra_user in DashboardLayout.jsx -> no matches; lint exit 0 | (this commit) |  |
 | 30 | F-07 | Stub pages, routes, providers | DONE | npm run build -> built in; npm run lint -> exit 0 (1 expected warning). Browser checks (sign-in, role nav, redirects) NOT yet run: need Supabase | (this commit) | |
-| 31 | F-08 | Installable PWA | TODO |  | |  |
+| 31 | F-08 | Installable PWA | DONE | npm run build + preview: manifest.webmanifest, sw.js, both icons -> HTTP 200; manifest parsed in browser (name, 3 icons); landing page renders | (this commit) | service-worker activation and offline mode NOT verified (embedded browser refuses SW registration): check once in real Chrome. Icons are generated PLACEHOLDERS (H-13 still open for the real logo) |
 | 32 | P-01 | Farms page | TODO |  | |  |
 | 33 | P-02 | Profile page | TODO |  | |  |
 | 34 | P-03 | Notifications page | TODO |  | |  |
@@ -154,6 +154,8 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Step | Change | Reason |
 |---|---|---|---|
 | 2026-11-13 | setup | Repo root is Desktop\krishimitra\KRISHIMITRAv2 with git initialised from the bundle; origin remote set to the GitHub URL in KRISHIMITRAv2_FUNCTIONS.md (no push yet) | no .git existed |
+| 2026-11-14 | F-08 | icon-192/512.png generated as placeholders by ml/scripts/make_placeholder_icons.py | H-13 (real logo) not supplied yet |
+| 2026-11-14 | ML-01/03/04 | ml/01,03,04 scripts take paths from KM_* env vars (defaults = Colab paths); 01 also has optional KM_FIELD evaluation block and clears the split dir; 03 skips the download when kerala_daily_weather.csv exists (ml/scripts/fetch_weather.py handles HTTP 429 and pandas 3 interpolation); ml/run_local.py launcher enables DataLoader workers on Windows | local Windows run; model, features, hyperparameters, splits, thresholds, export unchanged |
 
 ## Failure reports
 (none)
@@ -162,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

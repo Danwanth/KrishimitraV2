@@ -47,7 +47,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 21 | B-08 | Profile router | DONE | LOADED_ROUTERS -> ['profile'] | (this commit) |  |
 | 22 | B-09 | Farms router | DONE | python -m pytest -q -> 2 passed | (this commit) |  |
 | 23 | B-10 | Notifications router and real-token check | WAITING (human) | files added (router + scripts/get_token.py), pytest ok; live real-token check needs H-02/H-04 + D-06 account | (see commit) | |
-| 24 | F-01 | Package, environment, constants | TODO |  | |  |
+| 24 | F-01 | Package, environment, constants | DONE | npm run build -> built in | (this commit) | frontend/.env values pending H-02 |
 | 25 | F-02 | API client and endpoint functions | TODO |  | |  |
 | 26 | F-03 | Auth and farm contexts | TODO |  | |  |
 | 27 | F-04 | State views and guards | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

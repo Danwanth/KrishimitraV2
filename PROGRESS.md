@@ -5,8 +5,8 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Phase | Steps | Done / total | Status |
 |---|---|---|---|
 | Cleanup C | C-01..C-07 | 7 / 7 | DONE |
-| Database D | D-01..D-06 | 0 / 6 | TODO (needs H-03) |
-| Backend core B | B-01..B-10 | 9 / 10 | B-10 live check WAITING (Supabase) |
+| Database D | D-01..D-06 | 6 / 6 | DONE |
+| Backend core B | B-01..B-10 | 10 / 10 | DONE |
 | Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 6 / 12 | F-07/F-08/P-01 await browser checks (need Supabase) |
 | Weather W | W-01..W-07 | 6 / 7 | W-07 page TODO |
 | Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
@@ -18,8 +18,8 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: M-07 edge detector; ML-01 disease dataset prep (coffee + tea downloaded to ml/data/raw_zips); ML-02 data; ML-03 Rain LSTM (W-01 done); frontend F-01..F-08 and pages (need frontend/.env for live auth)
-- Waiting on humans: H-03 Supabase project + H-02 keys/SUPABASE_DB_URL (blocks D-02..D-06 and B-10 live check, and every live/public check); Kaggle/Roboflow keys (H-07a/b, optional)
+- Claude: P-02, P-03, P-20 pages; browser checks of F-07/F-08/P-01 against live backend; ML-01 export and integration when training finishes; ML-03 LSTM; seed demo data (farms, forum, equipment, camera, news refresh)
+- Waiting on humans: Roboflow key for ML-02 (H-07b); real logo (H-13); before deploy: regenerate Supabase secret key (it was pasted in chat), Render/Vercel accounts (H-17)
 
 ## Step log
 | # | Step | Title | Status | Verified by (command -> result) | Commit | Notes |
@@ -106,12 +106,12 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | ID | Task | Needed before | Status | Notes |
 |---|---|---|---|---|
 | H-01 | Install tools (Python 3.12, Node 22, Git, VC++ redist) | C-05 | TODO | Python 3.10.11 found on this laptop, 3.12 needed for backend venv |
-| H-02 | Keys into .env files | B-02, F-01, B-10 | TODO |  |
-| H-03 | Create fresh Supabase project (D-01) | D-02 | TODO |  |
-| H-04 | Run SQL migrations 001-014 and seeds (or give SUPABASE_DB_URL) | B-10 | TODO |  |
+| H-02 | Keys into .env files | B-02, F-01, B-10 | DONE |  |
+| H-03 | Create fresh Supabase project (D-01) | D-02 | DONE |  |
+| H-04 | Run SQL migrations 001-014 and seeds (or give SUPABASE_DB_URL) | B-10 | DONE |  |
 | H-05 | Verify agronomy text (KAU PoP) | final evaluation | TODO | Draft text is NOT verified |
 | H-05b | Replace [DEMO] schemes with real ones | final evaluation | TODO |  |
-| H-06 | Create role accounts (D-06) | B-10, F-07 | TODO | may be automated by seed_demo.py |
+| H-06 | Create role accounts (D-06) | B-10, F-07 | DONE | may be automated by seed_demo.py |
 | H-07a | Disease dataset (Kaggle kaggle.json if needed) | ML-01 | TODO |  |
 | H-07b | Wildlife dataset (Roboflow API key in ml/.env) | ML-02 | TODO |  |
 | H-07c | Forum eval set (drafted by Claude, human confirm) | ML-05 | TODO |  |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

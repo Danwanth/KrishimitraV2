@@ -1,10 +1,10 @@
 ﻿# KrishiMitra v2 Build Progress
-_Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-05 · pytest: not run yet_
+_Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 (waiting H-03) · pytest: not run yet_
 
 ## At a glance
 | Phase | Steps | Done / total | Status |
 |---|---|---|---|
-| Cleanup C | C-01..C-07 | 4 / 7 | IN PROGRESS |
+| Cleanup C | C-01..C-07 | 7 / 7 | DONE |
 | Database D | D-01..D-06 | 0 / 6 | TODO (needs H-03) |
 | Backend core B | B-01..B-10 | 0 / 10 | TODO |
 | Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 0 / 12 | TODO |
@@ -18,7 +18,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-05 
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: C-05..C-07 (C-05 needs Python 3.12, H-01); start ML-01/ML-02 dataset search and ML env (ml/.venv)
+- Claude: ML env + dataset search (ML-01/ML-02); B-01 skeleton cannot start before D (needs Supabase); start ML-01/ML-02 dataset search and ML env (ml/.venv)
 - Waiting on humans: H-01 (Python 3.12) before C-05; H-03/H-04 (Supabase) before D-02; H-07a/H-07b dataset keys
 
 ## Step log
@@ -30,7 +30,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-05 
 | 4 | C-04 | Delete the old tomato model | DONE | git ls-files backend/models -> empty | (this commit) | disease.py now broken until B-05/M-01 (expected) |
 | 5 | C-05 | Backend requirement files and `.env.example` | DONE | venv (Python 3.11.9) + pip install -r requirements-dev.txt; import check -> imports ok | (this commit) | Python 3.11 used, 3.12 not actually installed |
 | 6 | C-06 | Frontend environment file and unused assets | DONE | npm install; npm run build -> built in 276ms | (this commit) | frontend/.env created from example (empty values, H-02) |
-| 7 | C-07 | Continuous integration | TODO |  | |  |
+| 7 | C-07 | Continuous integration | DONE | git status shows .github/workflows/ci.yml new | (this commit) | backend CI job fails until B-06 (expected); package-lock.json change from npm install reverted to keep npm ci stable on Linux |
 | 8 | D-01 | HUMAN: create a fresh Supabase project | TODO |  | |  |
 | 9 | D-02 | Extensions, profiles, farms, schemes | TODO |  | |  |
 | 10 | D-03 | Module tables | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

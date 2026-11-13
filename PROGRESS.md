@@ -87,7 +87,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 61 | S-04 | Equipment and bookings router | DONE | python -m pytest -q -> 16 passed | (this commit) |  |
 | 62 | S-05 | News | DONE | categorise/is_relevant -> weather market False True | (this commit) | refresh_news and /api/news live check need DB + H-08 feed review |
 | 63 | S-06 | Dashboard router | DONE | python -m pytest -q -> 17 passed | (this commit) |  |
-| 64 | S-07 | Jobs router, re-embedding script | TODO |  | |  |
+| 64 | S-07 | Jobs router, re-embedding script | DONE | python -m pytest -q -> 18 passed | (this commit) |  |
 | 65 | S-08 / P-14 to P-19 | Forum, post, Equipment, My Equipment, News, Home pages | TODO |  | |  |
 | any time | ML-01 | Plantation disease CNN | TODO |  | |  |
 | any time | ML-02 | YOLOv8 wildlife detector | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

@@ -44,7 +44,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 18 | B-05 | Application entry point; delete old backend files | DONE | uvicorn on :8765 with placeholder env; /api/health -> healthy, routers [], disease null; test-supabase 404; 14 'Router not built yet' lines | (this commit) | old backend files deleted |
 | 19 | B-06 | Test harness | DONE | pytest -q with no test files -> '1 warning', no import error | (this commit) | pytest output tail only showed the warning line |
 | 20 | B-07 | District data and geo helper | DONE | geo check -> 14 (9.85, 76.97) 1.0 | (this commit) |  |
-| 21 | B-08 | Profile router | TODO |  | |  |
+| 21 | B-08 | Profile router | DONE | LOADED_ROUTERS -> ['profile'] | (this commit) |  |
 | 22 | B-09 | Farms router | TODO |  | |  |
 | 23 | B-10 | Notifications router and real-token check | TODO |  | |  |
 | 24 | F-01 | Package, environment, constants | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

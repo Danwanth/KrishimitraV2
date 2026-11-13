@@ -37,7 +37,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 11 | D-04 | Row-level security and storage buckets | TODO |  | |  |
 | 12 | D-05 | Seed data | TODO |  | |  |
 | 13 | D-06 | HUMAN: first admin, officer and farmer accounts | TODO |  | |  |
-| 14 | B-01 | Package skeleton | TODO |  | |  |
+| 14 | B-01 | Package skeleton | DONE | python -c import app... -> package ok | (this commit) |  |
 | 15 | B-02 | Settings | TODO |  | |  |
 | 16 | B-03 | Database client, token verification, role guard | TODO |  | |  |
 | 17 | B-04 | Shared helpers and notifications | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

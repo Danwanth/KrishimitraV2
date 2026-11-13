@@ -26,7 +26,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-02 
 |---|---|---|---|---|---|---|
 | 1 | C-01 | Create the working branch | DONE | git branch --show-current -> v2-rebuild | | branch v2-rebuild created from main c2d81d3; repo initialised from KRISHIMITRAv2.bundle |
 | 2 | C-02 | Remove duplicate model files and tracked bytecode | DONE | git ls-files checks: no pycache, no root model files, 3 files in backend/models -> OK | (this commit) | |
-| 3 | C-03 | Add ignore files | TODO |  | |  |
+| 3 | C-03 | Add ignore files | DONE | git status --short backend/.env -> empty; git check-ignore -v -> backend/.gitignore rule | (this commit) | |
 | 4 | C-04 | Delete the old tomato model | TODO |  | |  |
 | 5 | C-05 | Backend requirement files and `.env.example` | TODO |  | |  |
 | 6 | C-06 | Frontend environment file and unused assets | TODO |  | |  |
@@ -162,4 +162,5 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 

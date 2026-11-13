@@ -1,0 +1,6 @@
+onnxruntime
+opencv-python-headless
+numpy
+pillow
+httpx
+python-dotenv

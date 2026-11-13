@@ -55,7 +55,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 29 | F-06 | Role-based layout | DONE | Select-String krishimitra_user in DashboardLayout.jsx -> no matches; lint exit 0 | (this commit) |  |
 | 30 | F-07 | Stub pages, routes, providers | DONE | npm run build -> built in; npm run lint -> exit 0 (1 expected warning). Browser checks (sign-in, role nav, redirects) NOT yet run: need Supabase | (this commit) | |
 | 31 | F-08 | Installable PWA | DONE | npm run build + preview: manifest.webmanifest, sw.js, both icons -> HTTP 200; manifest parsed in browser (name, 3 icons); landing page renders | (this commit) | service-worker activation and offline mode NOT verified (embedded browser refuses SW registration): check once in real Chrome. Icons are generated PLACEHOLDERS (H-13 still open for the real logo) |
-| 32 | P-01 | Farms page | TODO |  | |  |
+| 32 | P-01 | Farms page | DONE | build ok, lint exit 0 | (this commit) | browser check (add/edit/select farm) pending Supabase |
 | 33 | P-02 | Profile page | TODO |  | |  |
 | 34 | P-03 | Notifications page | TODO |  | |  |
 | 35 | P-20 | Users and Roles page (admin) | TODO |  | |  |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

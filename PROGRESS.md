@@ -29,7 +29,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-05 
 | 3 | C-03 | Add ignore files | DONE | git status --short backend/.env -> empty; git check-ignore -v -> backend/.gitignore rule | (this commit) | |
 | 4 | C-04 | Delete the old tomato model | DONE | git ls-files backend/models -> empty | (this commit) | disease.py now broken until B-05/M-01 (expected) |
 | 5 | C-05 | Backend requirement files and `.env.example` | DONE | venv (Python 3.11.9) + pip install -r requirements-dev.txt; import check -> imports ok | (this commit) | Python 3.11 used, 3.12 not actually installed |
-| 6 | C-06 | Frontend environment file and unused assets | TODO |  | |  |
+| 6 | C-06 | Frontend environment file and unused assets | DONE | npm install; npm run build -> built in 276ms | (this commit) | frontend/.env created from example (empty values, H-02) |
 | 7 | C-07 | Continuous integration | TODO |  | |  |
 | 8 | D-01 | HUMAN: create a fresh Supabase project | TODO |  | |  |
 | 9 | D-02 | Extensions, profiles, farms, schemes | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

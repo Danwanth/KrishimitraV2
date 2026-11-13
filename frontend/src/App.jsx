@@ -1,143 +1,61 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
-import LandingPage from "./pages/LandingPage";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { RequireAuth, RequireFarm, RequireRole } from "./components/common/Guards";
 import DashboardLayout from "./layouts/DashboardLayout";
+import LandingPage from "./pages/LandingPage";
+import HomePage from "./pages/HomePage";
+import FarmsPage from "./pages/FarmsPage";
+import AdvisoryPage from "./pages/AdvisoryPage";
 import CropRecommendationPage from "./pages/CropRecommendationPage";
 import SchemesPage from "./pages/SchemesPage";
 import WeatherPage from "./pages/WeatherPage";
-import WildlifePage from "./pages/WildlifePage";
 import DiseasePredictionPage from "./pages/DiseasePredictionPage";
-import { supabase } from "./lib/supabaseClient";
+import DiseaseHistoryPage from "./pages/DiseaseHistoryPage";
+import WildlifePage from "./pages/WildlifePage";
+import CamerasPage from "./pages/CamerasPage";
+import ForumPage from "./pages/ForumPage";
+import ForumPostPage from "./pages/ForumPostPage";
+import EquipmentPage from "./pages/EquipmentPage";
+import MyEquipmentPage from "./pages/MyEquipmentPage";
+import NewsPage from "./pages/NewsPage";
+import NotificationsPage from "./pages/NotificationsPage";
+import ProfilePage from "./pages/ProfilePage";
+import ReviewQueuePage from "./pages/officer/ReviewQueuePage";
+import ManageSchemesPage from "./pages/officer/ManageSchemesPage";
+import UsersPage from "./pages/admin/UsersPage";
 
+const STAFF = ["officer", "admin"];
+const withFarm = (page) => <RequireFarm>{page}</RequireFarm>;
 
-function RequireAuth({ children }) {
-  const [session, setSession] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Check existing Supabase session
-    const getSession = async () => {
-      const { data, error } = await supabase.auth.getSession();
-
-      if (error) {
-        console.error("Session error:", error);
-      }
-
-      setSession(data?.session ?? null);
-      setLoading(false);
-    };
-
-    getSession();
-
-    // Listen for login/logout changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      setLoading(false);
-    });
-
-    return () => {
-      subscription.unsubscribe();
-    };
-  }, []);
-
-  // Don't redirect while checking Supabase
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-green-50">
-        <div className="text-green-800 text-lg font-medium">
-          Loading KrishiMitra...
-        </div>
-      </div>
-    );
-  }
-
-  // No Supabase session → go back to login
-  if (!session) {
-    return <Navigate to="/" replace />;
-  }
-
-  // Logged in → allow access
-  return children;
-}
-
-
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* ==============================
-            PUBLIC — LOGIN / SIGNUP
-        ============================== */}
-        <Route
-          path="/"
-          element={<LandingPage />}
-        />
-
-
-        {/* ==============================
-            PROTECTED — DASHBOARD
-        ============================== */}
-        <Route
-          path="/app"
-          element={
-            <RequireAuth>
-              <DashboardLayout />
-            </RequireAuth>
-          }
-        >
-          {/* Default → Crop Recommendation */}
-          <Route
-            index
-            element={<Navigate to="crops" replace />}
-          />
-
-          {/* Crop Recommendation */}
-          <Route
-            path="crops"
-            element={<CropRecommendationPage />}
-          />
-
-          {/* Government Schemes */}
-          <Route
-            path="schemes"
-            element={<SchemesPage />}
-          />
-
-          {/* Disease Prediction */}
-          <Route
-            path="disease"
-            element={<DiseasePredictionPage />}
-          />
-
-          {/* Weather */}
-          <Route
-            path="weather"
-            element={<WeatherPage />}
-          />
-
-          {/* Wildlife Detection */}
-          <Route
-            path="wildlife"
-            element={<WildlifePage />}
-          />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/app" element={<RequireAuth><DashboardLayout /></RequireAuth>}>
+          <Route index element={<Navigate to="home" replace />} />
+          <Route path="home" element={<HomePage />} />
+          <Route path="farms" element={<FarmsPage />} />
+          <Route path="advisory" element={withFarm(<AdvisoryPage />)} />
+          <Route path="crops" element={<CropRecommendationPage />} />
+          <Route path="schemes" element={<SchemesPage />} />
+          <Route path="weather" element={withFarm(<WeatherPage />)} />
+          <Route path="disease" element={<DiseasePredictionPage />} />
+          <Route path="disease/history" element={withFarm(<DiseaseHistoryPage />)} />
+          <Route path="wildlife" element={withFarm(<WildlifePage />)} />
+          <Route path="wildlife/cameras" element={withFarm(<CamerasPage />)} />
+          <Route path="forum" element={<ForumPage />} />
+          <Route path="forum/:postId" element={<ForumPostPage />} />
+          <Route path="equipment" element={<EquipmentPage />} />
+          <Route path="equipment/mine" element={<MyEquipmentPage />} />
+          <Route path="news" element={<NewsPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="officer/reviews" element={<RequireRole roles={STAFF}><ReviewQueuePage /></RequireRole>} />
+          <Route path="officer/schemes" element={<RequireRole roles={STAFF}><ManageSchemesPage /></RequireRole>} />
+          <Route path="admin/users" element={<RequireRole roles={["admin"]}><UsersPage /></RequireRole>} />
         </Route>
-
-
-        {/* ==============================
-            CATCH-ALL
-        ============================== */}
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
-
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
-export default App;

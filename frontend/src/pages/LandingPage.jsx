@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../lib/supabaseClient";
 
@@ -185,6 +185,11 @@ const KERALA_PLACES = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data?.session) navigate("/app", { replace: true });
+    });
+  }, [navigate]);
 
   const [isLogin, setIsLogin] = useState(true);
 

@@ -46,7 +46,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 20 | B-07 | District data and geo helper | DONE | geo check -> 14 (9.85, 76.97) 1.0 | (this commit) |  |
 | 21 | B-08 | Profile router | DONE | LOADED_ROUTERS -> ['profile'] | (this commit) |  |
 | 22 | B-09 | Farms router | DONE | python -m pytest -q -> 2 passed | (this commit) |  |
-| 23 | B-10 | Notifications router and real-token check | TODO |  | |  |
+| 23 | B-10 | Notifications router and real-token check | WAITING (human) | files added (router + scripts/get_token.py), pytest ok; live real-token check needs H-02/H-04 + D-06 account | (see commit) | |
 | 24 | F-01 | Package, environment, constants | TODO |  | |  |
 | 25 | F-02 | API client and endpoint functions | TODO |  | |  |
 | 26 | F-03 | Auth and farm contexts | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

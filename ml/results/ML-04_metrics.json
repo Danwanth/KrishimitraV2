@@ -1,0 +1,15 @@
+{
+  "label_source": "rules",
+  "accuracy": 0.9734553775743707,
+  "macro_f1": 0.6436854309136918,
+  "feature_importance": {
+    "rain_1d_max_next3": 0.1971594404947629,
+    "rain_3d_sum_next": 0.2755929774519244,
+    "rain_7d_sum_next": 0.1497596646158468,
+    "rain_past_7d": 0.12493389979912245,
+    "rain_past_30d": 0.1851716728238982,
+    "altitude_m": 0.033393034216369834,
+    "flood_prone_index": 0.010086647469866972,
+    "month": 0.023902663128208466
+  }
+}

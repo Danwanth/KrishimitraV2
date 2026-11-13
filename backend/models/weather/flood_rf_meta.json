@@ -1,0 +1,19 @@
+{
+  "features": [
+    "rain_1d_max_next3",
+    "rain_3d_sum_next",
+    "rain_7d_sum_next",
+    "rain_past_7d",
+    "rain_past_30d",
+    "altitude_m",
+    "flood_prone_index",
+    "month"
+  ],
+  "classes": [
+    "low",
+    "moderate",
+    "high",
+    "severe"
+  ],
+  "label_source": "rules"
+}

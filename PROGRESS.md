@@ -12,7 +12,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
 | Monitoring M | M-01..M-08 | 5 / 8 | M-04, M-07, M-08 TODO |
 | Services S | S-01..S-08 | 7 / 8 | backend done; S-08 pages TODO |
-| ML | ML-01..ML-05 | 0 / 5 | TODO |
+| ML | ML-01..ML-05 | 2 / 5 | ML-03, ML-04 done; ML-01 retraining; ML-02 blocked |
 | Hardening | X-01, X-02 | 0 / 2 | TODO |
 | Deployment | X-03..X-06 | 0 / 4 | TODO |
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
@@ -91,8 +91,8 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 65 | S-08 / P-14 to P-19 | Forum, post, Equipment, My Equipment, News, Home pages | TODO |  | |  |
 | any time | ML-01 | Plantation disease CNN | TODO |  | |  |
 | any time | ML-02 | YOLOv8 wildlife detector | TODO |  | |  |
-| after W-01 | ML-03 | Rain LSTM | TODO |  | |  |
-| after ML-03 | ML-04 | Flood Random Forest | TODO |  | |  |
+| after W-01 | ML-03 | Rain LSTM | DONE | trained locally (CPU, 26 y Open-Meteo archive, 14 districts); metrics ml/results/ML-03_metrics.json; GET /api/weather/forecast -> forecast_method api+lstm with lstm_rain_mm per day; /api/health rain_lstm true | (this commit) | RMSE 12.18 vs persistence 15.10 / climatology 13.84 mm; MAE 6.32 vs 8.21 / 8.56 on 2023-2025: target MET |
+| after ML-03 | ML-04 | Flood Random Forest | DONE | trained locally; metrics ml/results/ML-04_metrics.json; GET /api/weather/risk -> method random_forest with probabilities; /api/health flood_rf true | (this commit) | label_source=rules (no confirmed flood_events.csv yet, H-09): accuracy 0.973 MET (>=0.85), macro F1 0.644 MISSED (>=0.75): class severe has 5 train / 1 test samples. Model imitates the rule engine; not validated against real floods |
 | after S-02 | ML-05 | Sentence-BERT search evaluation | TODO |  | |  |
 | 66 | X-01 | Full verification pass | TODO |  | |  |
 | 67 | X-02 | End-to-end demo rehearsal | TODO |  | |  |
@@ -128,12 +128,11 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 ## ML models
 | Package | Data (source, licence, images per class) | Trained where | Metrics vs target | Files in repo | Served (health flag / API check) | Status |
 |---|---|---|---|---|---|---|
-| ML-01 Disease CNN | - | - | - | - | - | TODO |
-| ML-02 YOLOv8n | - | - | - | - | - | TODO |
-| ML-03 Rain LSTM | - | - | - | - | - | TODO |
-| ML-04 Flood RF | - | - | - | - | - | TODO |
-| ML-05 Sentence-BERT | - | - | - | - | - | TODO |
-
+| ML-01 Disease CNN | see ml/DATASETS.md | local RTX 4060 | v1 run: test acc 0.995, macro F1 0.995, referred 2.8%, acc-when-confident 0.999; but independent tea photos: acc 0.17, 96% referred (domain gap). v2 retraining in progress | ml/out/disease_v1 (not integrated) | - | IN PROGRESS |
+| ML-02 YOLOv8n | not found without Roboflow key | - | - | stock COCO yolov8n (elephant only) in edge/models and backend/models/wildlife (not committed) | /api/health wildlife_yolo true; photo check: real elephant 0.92, blank image none | BLOCKED (needs ROBOFLOW_API_KEY, H-07b) |
+| ML-03 Rain LSTM | Open-Meteo archive 2000-2025, 14 districts, 132,958 rows (CC BY 4.0 data) | local CPU | RMSE 12.18 / MAE 6.32 mm vs persistence 15.10 / 8.21 and climatology 13.84 / 8.56 (2023-2025): MET | backend/models/weather/rain_lstm.onnx + _meta.json | forecast_method api+lstm, lstm_rain_mm per day | DONE |
+| ML-04 Flood RF | same weather data; labels from the rule engine (label_source rules) | local CPU | accuracy 0.973 (target 0.85) MET; macro F1 0.644 (target 0.75) MISSED, severe class has 5 train samples | backend/models/weather/flood_rf.onnx + _meta.json | risk method random_forest + probabilities; label_source is in flood_rf_meta.json and ML-04_metrics.json, not in the API (field not in contract) | DONE (target partly missed) |
+| ML-05 Sentence-BERT | pretrained all-MiniLM-L6-v2 via fastembed | - | not evaluated yet | - | embeddings check ok (384 dims) | TODO |
 Hardware: NVIDIA GeForce RTX 4060 Laptop GPU detected (CUDA training possible locally).
 
 ## Demo readiness (X-02 script, rows 1-14)
@@ -154,6 +153,8 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Step | Change | Reason |
 |---|---|---|---|
 | 2026-11-13 | setup | Repo root is Desktop\krishimitra\KRISHIMITRAv2 with git initialised from the bundle; origin remote set to the GitHub URL in KRISHIMITRAv2_FUNCTIONS.md (no push yet) | no .git existed |
+| 2026-11-14 | ML-04 | label_source is not returned by GET /api/weather/risk (not in contract); recorded in flood_rf_meta.json, ML-04_metrics.json and this file | no invented API fields |
+| 2026-11-14 | W-06 | forecast returns 6 daily rows instead of 7 in the early hours (plan code drops the provider day that is already past in IST) | left unchanged |
 | 2026-11-14 | F-08 | icon-192/512.png generated as placeholders by ml/scripts/make_placeholder_icons.py | H-13 (real logo) not supplied yet |
 | 2026-11-14 | ML-01/03/04 | ml/01,03,04 scripts take paths from KM_* env vars (defaults = Colab paths); 01 also has optional KM_FIELD evaluation block and clears the split dir; 03 skips the download when kerala_daily_weather.csv exists (ml/scripts/fetch_weather.py handles HTTP 429 and pandas 3 interpolation); ml/run_local.py launcher enables DataLoader workers on Windows | local Windows run; model, features, hyperparameters, splits, thresholds, export unchanged |
 
@@ -164,6 +165,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

@@ -65,7 +65,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 39 | W-04 | Farm context | DONE | rule_context check -> {'altitude_m': 900, 'area_ha': 1} | (this commit) |  |
 | 40 | W-05 | Alert jobs | DONE | JOBS -> ['camera_offline','news_refresh','scheme_sync','weather_alerts'] | (this commit) |  |
 | 41 | W-06 | Weather router | DONE | python -m pytest -q -> 4 passed | (this commit) | live weather endpoint check needs B-10 token |
-| 42 | W-07 / P-04 | Weather page | TODO |  | |  |
+| 42 | W-07 / P-04 | Weather page | IN PROGRESS | build ok, lint exit 0 | (this commit) | Weather page (reference) in; browser check pending Supabase |
 | 43 | A-01 | Crop data, rule base, rule engine | DONE | pytest tests/test_advisory_engine.py -> 3 passed | (this commit) | agronomy text is DRAFT (H-05) |
 | 44 | A-02 | Advisory router | DONE | pytest  -> 9 passed | (this commit) | live check pending B-10 token |
 | 45 | A-03 / P-05, P-06 | Crop Recommendation and Farm Advisory pages | TODO |  | |  |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

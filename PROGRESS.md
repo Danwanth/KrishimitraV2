@@ -64,7 +64,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 38 | W-03 | Forecast model loader | DONE | forecast_model check -> False False high | (this commit) |  |
 | 39 | W-04 | Farm context | DONE | rule_context check -> {'altitude_m': 900, 'area_ha': 1} | (this commit) |  |
 | 40 | W-05 | Alert jobs | DONE | JOBS -> ['camera_offline','news_refresh','scheme_sync','weather_alerts'] | (this commit) |  |
-| 41 | W-06 | Weather router | TODO |  | |  |
+| 41 | W-06 | Weather router | DONE | python -m pytest -q -> 4 passed | (this commit) | live weather endpoint check needs B-10 token |
 | 42 | W-07 / P-04 | Weather page | TODO |  | |  |
 | 43 | A-01 | Crop data, rule base, rule engine | TODO |  | |  |
 | 44 | A-02 | Advisory router | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

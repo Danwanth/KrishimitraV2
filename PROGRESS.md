@@ -7,7 +7,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Cleanup C | C-01..C-07 | 7 / 7 | DONE |
 | Database D | D-01..D-06 | 0 / 6 | TODO (needs H-03) |
 | Backend core B | B-01..B-10 | 9 / 10 | B-10 live check WAITING (Supabase) |
-| Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 0 / 12 | TODO |
+| Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 6 / 12 | F-07/F-08/P-01 await browser checks (need Supabase) |
 | Weather W | W-01..W-07 | 6 / 7 | W-07 page TODO |
 | Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
 | Monitoring M | M-01..M-08 | 5 / 8 | M-04, M-07, M-08 TODO |
@@ -53,9 +53,9 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 27 | F-04 | State views and guards | DONE | npm run lint -> exit 0, 0 errors | (this commit) |  |
 | 28 | F-05 | Notifications hook, bell, farm switcher | DONE | npm run lint -> exit 0, 0 errors | (this commit) |  |
 | 29 | F-06 | Role-based layout | DONE | Select-String krishimitra_user in DashboardLayout.jsx -> no matches; lint exit 0 | (this commit) |  |
-| 30 | F-07 | Stub pages, routes, providers | DONE | npm run build -> built in; npm run lint -> exit 0 (1 expected warning). Browser checks (sign-in, role nav, redirects) NOT yet run: need Supabase | (this commit) | |
-| 31 | F-08 | Installable PWA | DONE | npm run build + preview: manifest.webmanifest, sw.js, both icons -> HTTP 200; manifest parsed in browser (name, 3 icons); landing page renders | (this commit) | service-worker activation and offline mode NOT verified (embedded browser refuses SW registration): check once in real Chrome. Icons are generated PLACEHOLDERS (H-13 still open for the real logo) |
-| 32 | P-01 | Farms page | DONE | build ok, lint exit 0 | (this commit) | browser check (add/edit/select farm) pending Supabase |
+| 30 | F-07 | Stub pages, routes, providers | IN PROGRESS (build/lint ok, browser check pending) | npm run build -> built in; npm run lint -> exit 0 (1 expected warning). Browser checks (sign-in, role nav, redirects) NOT yet run: need Supabase | (this commit) | |
+| 31 | F-08 | Installable PWA | IN PROGRESS (build/lint ok, browser check pending) | npm run build + preview: manifest.webmanifest, sw.js, both icons -> HTTP 200; manifest parsed in browser (name, 3 icons); landing page renders | (this commit) | service-worker activation and offline mode NOT verified (embedded browser refuses SW registration): check once in real Chrome. Icons are generated PLACEHOLDERS (H-13 still open for the real logo) |
+| 32 | P-01 | Farms page | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | browser check (add/edit/select farm) pending Supabase |
 | 33 | P-02 | Profile page | TODO |  | |  |
 | 34 | P-03 | Notifications page | TODO |  | |  |
 | 35 | P-20 | Users and Roles page (admin) | TODO |  | |  |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

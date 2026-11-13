@@ -78,7 +78,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 52 | M-03 | Officer router and disease flow test | DONE | python -m pytest -q -> 12 passed | (this commit) | live check needs ML-01 model + token |
 | 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | TODO |  | |  |
 | 54 | M-05 | YOLOv8 ONNX inference helper | DONE | synthetic tensor -> (1, 3, 640, 640) [elephant 0.9 box 540,280,740,440] | (this commit) |  |
-| 55 | M-06 | Wildlife router | TODO |  | |  |
+| 55 | M-06 | Wildlife router | DONE | python -m pytest -q -> 13 passed | (this commit) | live check needs DB |
 | 56 | M-07 | Edge detector | TODO |  | |  |
 | 57 | M-08 / P-12, P-13 | Cameras and Wildlife Alerts pages | TODO |  | |  |
 | 58 | S-01 | Embeddings service | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

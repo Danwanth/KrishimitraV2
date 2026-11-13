@@ -59,7 +59,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 33 | P-02 | Profile page | TODO |  | |  |
 | 34 | P-03 | Notifications page | TODO |  | |  |
 | 35 | P-20 | Users and Roles page (admin) | TODO |  | |  |
-| 36 | W-01 | Risk engine | TODO |  | |  |
+| 36 | W-01 | Risk engine | DONE | pytest tests/test_risk_engine.py -> 1 passed | (this commit) |  |
 | 37 | W-02 | Weather client | TODO |  | |  |
 | 38 | W-03 | Forecast model loader | TODO |  | |  |
 | 39 | W-04 | Farm context | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

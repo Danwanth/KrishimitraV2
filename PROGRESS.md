@@ -1,25 +1,25 @@
 ﻿# KrishiMitra v2 Build Progress
-_Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 (waiting H-03) · pytest: not run yet_
+_Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep, M-07 · pytest: 18 passed (placeholder Supabase env; fake DB)_
 
 ## At a glance
 | Phase | Steps | Done / total | Status |
 |---|---|---|---|
 | Cleanup C | C-01..C-07 | 7 / 7 | DONE |
 | Database D | D-01..D-06 | 0 / 6 | TODO (needs H-03) |
-| Backend core B | B-01..B-10 | 0 / 10 | TODO |
+| Backend core B | B-01..B-10 | 9 / 10 | B-10 live check WAITING (Supabase) |
 | Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 0 / 12 | TODO |
-| Weather W | W-01..W-07 | 0 / 7 | TODO |
-| Plantation A | A-01..A-07 | 0 / 7 | TODO |
-| Monitoring M | M-01..M-08 | 0 / 8 | TODO |
-| Services S | S-01..S-08 | 0 / 8 | TODO |
+| Weather W | W-01..W-07 | 6 / 7 | W-07 page TODO |
+| Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
+| Monitoring M | M-01..M-08 | 5 / 8 | M-04, M-07, M-08 TODO |
+| Services S | S-01..S-08 | 7 / 8 | backend done; S-08 pages TODO |
 | ML | ML-01..ML-05 | 0 / 5 | TODO |
 | Hardening | X-01, X-02 | 0 / 2 | TODO |
 | Deployment | X-03..X-06 | 0 / 4 | TODO |
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: ML env + dataset search (ML-01/ML-02); B-01 skeleton cannot start before D (needs Supabase); start ML-01/ML-02 dataset search and ML env (ml/.venv)
-- Waiting on humans: H-01 (Python 3.12) before C-05; H-03/H-04 (Supabase) before D-02; H-07a/H-07b dataset keys
+- Claude: M-07 edge detector; ML-01 disease dataset prep (coffee + tea downloaded to ml/data/raw_zips); ML-02 data; ML-03 Rain LSTM (W-01 done); frontend F-01..F-08 and pages (need frontend/.env for live auth)
+- Waiting on humans: H-03 Supabase project + H-02 keys/SUPABASE_DB_URL (blocks D-02..D-06 and B-10 live check, and every live/public check); Kaggle/Roboflow keys (H-07a/b, optional)
 
 ## Step log
 | # | Step | Title | Status | Verified by (command -> result) | Commit | Notes |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

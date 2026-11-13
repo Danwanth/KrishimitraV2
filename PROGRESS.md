@@ -39,7 +39,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 13 | D-06 | HUMAN: first admin, officer and farmer accounts | TODO |  | |  |
 | 14 | B-01 | Package skeleton | DONE | python -c import app... -> package ok | (this commit) |  |
 | 15 | B-02 | Settings | DONE | get_settings() with placeholder env vars -> ['http://localhost:5173','http://127.0.0.1:5173'] 5242880 True | (this commit) | verified with in-process placeholder SUPABASE_* (real .env values pending H-02); file = reference copy |
-| 16 | B-03 | Database client, token verification, role guard | TODO |  | |  |
+| 16 | B-03 | Database client, token verification, role guard | DONE | python -c import auth -> auth ok | (this commit) | real token tested in B-10 |
 | 17 | B-04 | Shared helpers and notifications | TODO |  | |  |
 | 18 | B-05 | Application entry point; delete old backend files | TODO |  | |  |
 | 19 | B-06 | Test harness | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

@@ -73,7 +73,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: D-01 
 | 47 | A-05 | Schemes router | DONE | pytest  -> 11 passed | (this commit) | live check pending DB |
 | 48 | A-06 / P-07 | Schemes page with recommendations | TODO |  | |  |
 | 49 | A-07 / P-08 | Manage Schemes page | TODO |  | |  |
-| 50 | M-01 | Disease model loader | TODO |  | |  |
+| 50 | M-01 | Disease model loader | DONE | model_info() -> available False, 'No disease model files found' (expected before ML-01) | (this commit) |  |
 | 51 | M-02 | Disease router | TODO |  | |  |
 | 52 | M-03 | Officer router and disease flow test | TODO |  | |  |
 | 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | TODO |  | |  |
@@ -162,6 +162,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 
 

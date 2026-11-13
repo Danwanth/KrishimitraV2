@@ -1,0 +1,16 @@
+{
+  "Thiruvananthapuram": {"lat": 8.52, "lon": 76.94, "flood_prone_index": 0.4},
+  "Kollam": {"lat": 8.89, "lon": 76.61, "flood_prone_index": 0.5},
+  "Pathanamthitta": {"lat": 9.26, "lon": 76.79, "flood_prone_index": 0.8},
+  "Alappuzha": {"lat": 9.50, "lon": 76.34, "flood_prone_index": 1.0},
+  "Kottayam": {"lat": 9.59, "lon": 76.52, "flood_prone_index": 0.8},
+  "Idukki": {"lat": 9.85, "lon": 76.97, "flood_prone_index": 0.7},
+  "Ernakulam": {"lat": 9.98, "lon": 76.30, "flood_prone_index": 0.8},
+  "Thrissur": {"lat": 10.53, "lon": 76.21, "flood_prone_index": 0.7},
+  "Palakkad": {"lat": 10.79, "lon": 76.65, "flood_prone_index": 0.5},
+  "Malappuram": {"lat": 11.05, "lon": 76.07, "flood_prone_index": 0.6},
+  "Kozhikode": {"lat": 11.26, "lon": 75.78, "flood_prone_index": 0.6},
+  "Wayanad": {"lat": 11.69, "lon": 76.13, "flood_prone_index": 0.7},
+  "Kannur": {"lat": 11.87, "lon": 75.37, "flood_prone_index": 0.5},
+  "Kasaragod": {"lat": 12.50, "lon": 74.99, "flood_prone_index": 0.4}
+}

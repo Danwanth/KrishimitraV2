@@ -1,10 +1,10 @@
 ﻿# KrishiMitra v2 Build Progress
-_Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-02 · pytest: not run yet_
+_Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-05 · pytest: not run yet_
 
 ## At a glance
 | Phase | Steps | Done / total | Status |
 |---|---|---|---|
-| Cleanup C | C-01..C-07 | 1 / 7 | IN PROGRESS |
+| Cleanup C | C-01..C-07 | 4 / 7 | IN PROGRESS |
 | Database D | D-01..D-06 | 0 / 6 | TODO (needs H-03) |
 | Backend core B | B-01..B-10 | 0 / 10 | TODO |
 | Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 0 / 12 | TODO |
@@ -18,7 +18,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-02 
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: C-02 (remove duplicate model files + tracked bytecode), C-03, C-04 (ignore files, delete tomato model), C-05..C-07; start ML-01/ML-02 dataset search and ML env (ml/.venv)
+- Claude: C-05..C-07 (C-05 needs Python 3.12, H-01); start ML-01/ML-02 dataset search and ML env (ml/.venv)
 - Waiting on humans: H-01 (Python 3.12) before C-05; H-03/H-04 (Supabase) before D-02; H-07a/H-07b dataset keys
 
 ## Step log
@@ -27,7 +27,7 @@ _Last updated: 2026-11-13 22:45 IST · Branch: v2-rebuild · Current step: C-02 
 | 1 | C-01 | Create the working branch | DONE | git branch --show-current -> v2-rebuild | | branch v2-rebuild created from main c2d81d3; repo initialised from KRISHIMITRAv2.bundle |
 | 2 | C-02 | Remove duplicate model files and tracked bytecode | DONE | git ls-files checks: no pycache, no root model files, 3 files in backend/models -> OK | (this commit) | |
 | 3 | C-03 | Add ignore files | DONE | git status --short backend/.env -> empty; git check-ignore -v -> backend/.gitignore rule | (this commit) | |
-| 4 | C-04 | Delete the old tomato model | TODO |  | |  |
+| 4 | C-04 | Delete the old tomato model | DONE | git ls-files backend/models -> empty | (this commit) | disease.py now broken until B-05/M-01 (expected) |
 | 5 | C-05 | Backend requirement files and `.env.example` | TODO |  | |  |
 | 6 | C-06 | Frontend environment file and unused assets | TODO |  | |  |
 | 7 | C-07 | Continuous integration | TODO |  | |  |
@@ -162,5 +162,6 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
+
 
 

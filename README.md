@@ -77,7 +77,7 @@ In `edge\`: create a venv, `pip install -r requirements.txt`, copy `.env.example
 The Supabase secret key belongs only in `backend\.env`, never in `frontend\`.
 
 ## Deployment (summary)
-Backend on Render (`render.yaml` from `docs/plan/KRISHIMITRAv2_PLAN/reference/`, free web service, `ENABLE_SCHEDULER=false`); frontend on Vercel (`vercel.json` from the same folder, root directory `frontend`); set `VITE_API_BASE_URL` to the Render address and add the Vercel address to `CORS_ORIGINS`. Scheduled jobs (`/api/jobs/...` with the `CRON_SECRET` header) are triggered from GitHub Actions on a schedule. Confirm current free-tier limits before relying on them. Full steps: `docs/plan/KRISHIMITRAv2_PLAN/12-deployment.md`.
+Backend on Render (`render.yaml`, free web service, `ENABLE_SCHEDULER=false`); frontend on Vercel (`frontend/vercel.json`, root directory `frontend`); set `VITE_API_BASE_URL` to the Render address and add the Vercel address to `CORS_ORIGINS`. Scheduled jobs (`/api/jobs/...` with the `CRON_SECRET` header) are triggered from GitHub Actions on a schedule. Confirm current free-tier limits before relying on them. Full steps: `docs/plan/KRISHIMITRAv2_PLAN/12-deployment.md`.
 
 ## Team
 Danwanth Yogesh (lead), Christopher Paul Alapatt, Joseph R Vayalat, Jothan Suresh Peter. Guide: Dr. Preetha K. G., RSET.

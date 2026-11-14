@@ -96,7 +96,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: M-07 · pytest:
 | after S-02 | ML-05 | Sentence-BERT search evaluation | DONE (eval set awaits human review, H-07c) | python ../ml/scripts/eval_forum_search.py -> Sentence-BERT 10/10, TF-IDF 8/10 (target >= 8/10); ml/results/forum_search_eval.md | (this commit) | 20 posts and 10 queries drafted by Claude and ranked in memory with embeddings.rank (not seeded into the database); small set, so treat as indicative |
 | 66 | X-01 | Full verification pass | TODO |  | |  |
 | 67 | X-02 | End-to-end demo rehearsal | TODO |  | |  |
-| 68 | X-03 | README | IN PROGRESS | README.md written with all 11 sections; clean-clone run on a second machine NOT done | (this commit) | render.yaml and vercel.json are not in the repo yet (X-04/X-05) |
+| 68 | X-03 | README | IN PROGRESS | README.md written with all 11 sections; clean-clone run on a second machine NOT done | (this commit) | render.yaml and frontend/vercel.json added to the repo (copied from reference) |
 | 69 | X-04 | Deploy backend (Render) | TODO |  | |  |
 | 70 | X-05 | Deploy frontend (Vercel) | TODO |  | |  |
 | 71 | X-06 | Scheduled jobs | TODO |  | |  |

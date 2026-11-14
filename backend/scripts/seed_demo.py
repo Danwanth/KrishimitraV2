@@ -60,6 +60,8 @@ def data() -> None:
     if not api.get("/api/farms", headers=farmer2).json()["farms"]:
         api.post("/api/farms", headers=farmer2, json={"name": "Demo Pepper Plot", "crop_type": "pepper", "area_ha": 0.6, "district": "Wayanad"})
     farm_id = farms[0]["id"]
+    if not any(f["crop_type"] == "tea" for f in farms):      # the disease model covers coffee, tea, rubber, coconut (not pepper)
+        api.post("/api/farms", headers=farmer, json={"name": "Demo Tea Plot", "crop_type": "tea", "area_ha": 1.0, "district": "Idukki"})
 
     if not api.get("/api/forum/posts", headers=farmer).json()["posts"]:
         posts = [

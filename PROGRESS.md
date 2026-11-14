@@ -1,5 +1,5 @@
 ﻿# KrishiMitra v2 Build Progress
-_Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep, M-07 · pytest: 18 passed (fake DB)_
+_Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: M-07 · pytest: 18 passed (fake DB)_
 
 ## At a glance
 | Phase | Steps | Done / total | Status |
@@ -12,13 +12,13 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
 | Monitoring M | M-01..M-08 | 5 / 8 | M-04, M-07, M-08 TODO |
 | Services S | S-01..S-08 | 7 / 8 | backend done; S-08 pages TODO |
-| ML | ML-01..ML-05 | 3 / 5 | ML-03, ML-04 done; ML-01 retraining; ML-02 blocked |
+| ML | ML-01..ML-05 | 4 / 5 | ML-03, ML-04 done; ML-01 done (4 crops); ML-02 blocked |
 | Hardening | X-01, X-02 | 0 / 2 | TODO |
 | Deployment | X-03..X-06 | 0 / 4 | TODO |
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: browser checks of every page of F-07/F-08/P-01 against live backend; ML-01 export and integration when training finishes; ML-03 LSTM; browser checks need the UI sign-in (Supabase hosted auth)
+- Claude: browser checks of every page of F-07/F-08/P-01 against live backend; ML-03 LSTM; browser checks need the UI sign-in (Supabase hosted auth)
 - Waiting on humans: Roboflow key for ML-02 (H-07b); real logo (H-13); before deploy: regenerate Supabase secret key (it was pasted in chat), Render/Vercel accounts (H-17)
 
 ## Step log
@@ -89,7 +89,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 63 | S-06 | Dashboard router | DONE | python -m pytest -q -> 17 passed | (this commit) |  |
 | 64 | S-07 | Jobs router, re-embedding script | DONE | python -m pytest -q -> 18 passed | (this commit) |  |
 | 65 | S-08 / P-14 to P-19 | Forum, post, Equipment, My Equipment, News, Home pages | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | all pages written; browser checks pending |
-| any time | ML-01 | Plantation disease CNN | TODO |  | |  |
+| any time | ML-01 | Plantation disease CNN | DONE (partial crop coverage) | v2 retrain: test acc 0.991, macro F1 0.993, referred 4.9%, acc-when-confident 1.000; independent tea field photos (220): acc 0.941, referred 28%, acc-when-confident 1.000. Live: POST /api/disease/predict -> 200, model_kind plantation_onnx, /api/health disease plantation_onnx | (this commit) | 14 classes: coffee 5, tea 5, rubber 2, coconut 2. No pepper, cardamom, nutmeg: those farms are always referred to an officer (by design). Field accuracy measured on tea only |
 | any time | ML-02 | YOLOv8 wildlife detector | TODO |  | |  |
 | after W-01 | ML-03 | Rain LSTM | DONE | trained locally (CPU, 26 y Open-Meteo archive, 14 districts); metrics ml/results/ML-03_metrics.json; GET /api/weather/forecast -> forecast_method api+lstm with lstm_rain_mm per day; /api/health rain_lstm true | (this commit) | RMSE 12.18 vs persistence 15.10 / climatology 13.84 mm; MAE 6.32 vs 8.21 / 8.56 on 2023-2025: target MET |
 | after ML-03 | ML-04 | Flood Random Forest | DONE | trained locally; metrics ml/results/ML-04_metrics.json; GET /api/weather/risk -> method random_forest with probabilities; /api/health flood_rf true | (this commit) | label_source=rules (no confirmed flood_events.csv yet, H-09): accuracy 0.973 MET (>=0.85), macro F1 0.644 MISSED (>=0.75): class severe has 5 train / 1 test samples. Model imitates the rule engine; not validated against real floods |
@@ -128,7 +128,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 ## ML models
 | Package | Data (source, licence, images per class) | Trained where | Metrics vs target | Files in repo | Served (health flag / API check) | Status |
 |---|---|---|---|---|---|---|
-| ML-01 Disease CNN | see ml/DATASETS.md | local RTX 4060 | v1 run: test acc 0.995, macro F1 0.995, referred 2.8%, acc-when-confident 0.999; but independent tea photos: acc 0.17, 96% referred (domain gap). v2 retraining in progress | ml/out/disease_v1 (not integrated) | - | IN PROGRESS |
+| ML-01 Disease CNN | see ml/DATASETS.md | local RTX 4060 | v2: test acc 0.991, macro F1 0.993, referred 4.9%, acc-when-confident 1.000 (targets 0.90 / 0.88 / 0.95 / <=0.20 all MET); tea field photos acc 0.941 (v1 was 0.17) | backend/models/disease/plantation_disease.onnx + labels.json | /api/health disease plantation_onnx; live predict check ok | DONE (14 classes, 4 crops) |
 | ML-02 YOLOv8n | not found without Roboflow key | - | - | stock COCO yolov8n (elephant only) in edge/models and backend/models/wildlife (not committed) | /api/health wildlife_yolo true; photo check: real elephant 0.92, blank image none | BLOCKED (needs ROBOFLOW_API_KEY, H-07b) |
 | ML-03 Rain LSTM | Open-Meteo archive 2000-2025, 14 districts, 132,958 rows (CC BY 4.0 data) | local CPU | RMSE 12.18 / MAE 6.32 mm vs persistence 15.10 / 8.21 and climatology 13.84 / 8.56 (2023-2025): MET | backend/models/weather/rain_lstm.onnx + _meta.json | forecast_method api+lstm, lstm_rain_mm per day | DONE |
 | ML-04 Flood RF | same weather data; labels from the rule engine (label_source rules) | local CPU | accuracy 0.973 (target 0.85) MET; macro F1 0.644 (target 0.75) MISSED, severe class has 5 train samples | backend/models/weather/flood_rf.onnx + _meta.json | risk method random_forest + probabilities; label_source is in flood_rf_meta.json and ML-04_metrics.json, not in the API (field not in contract) | DONE (target partly missed) |

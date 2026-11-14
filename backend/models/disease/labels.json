@@ -1,0 +1,19 @@
+{
+  "input_size": 224,
+  "classes": [
+    "coconut__grey_leaf_spot",
+    "coconut__leaf_rot",
+    "coffee__cercospora",
+    "coffee__healthy",
+    "coffee__leaf_rust",
+    "coffee__miner",
+    "coffee__phoma",
+    "rubber__colletotrichum",
+    "rubber__healthy",
+    "tea__algal_leaf_spot",
+    "tea__brown_blight",
+    "tea__gray_blight",
+    "tea__healthy",
+    "tea__red_leaf_spot"
+  ]
+}

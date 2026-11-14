@@ -96,7 +96,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | after S-02 | ML-05 | Sentence-BERT search evaluation | TODO |  | |  |
 | 66 | X-01 | Full verification pass | TODO |  | |  |
 | 67 | X-02 | End-to-end demo rehearsal | TODO |  | |  |
-| 68 | X-03 | README | TODO |  | |  |
+| 68 | X-03 | README | IN PROGRESS | README.md written with all 11 sections; clean-clone run on a second machine NOT done | (this commit) | render.yaml and vercel.json are not in the repo yet (X-04/X-05) |
 | 69 | X-04 | Deploy backend (Render) | TODO |  | |  |
 | 70 | X-05 | Deploy frontend (Vercel) | TODO |  | |  |
 | 71 | X-06 | Scheduled jobs | TODO |  | |  |

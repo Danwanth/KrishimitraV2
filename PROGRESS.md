@@ -12,13 +12,13 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
 | Monitoring M | M-01..M-08 | 5 / 8 | M-04, M-07, M-08 TODO |
 | Services S | S-01..S-08 | 7 / 8 | backend done; S-08 pages TODO |
-| ML | ML-01..ML-05 | 2 / 5 | ML-03, ML-04 done; ML-01 retraining; ML-02 blocked |
+| ML | ML-01..ML-05 | 3 / 5 | ML-03, ML-04 done; ML-01 retraining; ML-02 blocked |
 | Hardening | X-01, X-02 | 0 / 2 | TODO |
 | Deployment | X-03..X-06 | 0 / 4 | TODO |
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: browser checks of every page of F-07/F-08/P-01 against live backend; ML-01 export and integration when training finishes; ML-03 LSTM; seed demo data (farms, forum, equipment, camera, news refresh)
+- Claude: browser checks of every page of F-07/F-08/P-01 against live backend; ML-01 export and integration when training finishes; ML-03 LSTM; browser checks need the UI sign-in (Supabase hosted auth)
 - Waiting on humans: Roboflow key for ML-02 (H-07b); real logo (H-13); before deploy: regenerate Supabase secret key (it was pasted in chat), Render/Vercel accounts (H-17)
 
 ## Step log
@@ -93,7 +93,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | any time | ML-02 | YOLOv8 wildlife detector | TODO |  | |  |
 | after W-01 | ML-03 | Rain LSTM | DONE | trained locally (CPU, 26 y Open-Meteo archive, 14 districts); metrics ml/results/ML-03_metrics.json; GET /api/weather/forecast -> forecast_method api+lstm with lstm_rain_mm per day; /api/health rain_lstm true | (this commit) | RMSE 12.18 vs persistence 15.10 / climatology 13.84 mm; MAE 6.32 vs 8.21 / 8.56 on 2023-2025: target MET |
 | after ML-03 | ML-04 | Flood Random Forest | DONE | trained locally; metrics ml/results/ML-04_metrics.json; GET /api/weather/risk -> method random_forest with probabilities; /api/health flood_rf true | (this commit) | label_source=rules (no confirmed flood_events.csv yet, H-09): accuracy 0.973 MET (>=0.85), macro F1 0.644 MISSED (>=0.75): class severe has 5 train / 1 test samples. Model imitates the rule engine; not validated against real floods |
-| after S-02 | ML-05 | Sentence-BERT search evaluation | TODO |  | |  |
+| after S-02 | ML-05 | Sentence-BERT search evaluation | DONE (eval set awaits human review, H-07c) | python ../ml/scripts/eval_forum_search.py -> Sentence-BERT 10/10, TF-IDF 8/10 (target >= 8/10); ml/results/forum_search_eval.md | (this commit) | 20 posts and 10 queries drafted by Claude and ranked in memory with embeddings.rank (not seeded into the database); small set, so treat as indicative |
 | 66 | X-01 | Full verification pass | TODO |  | |  |
 | 67 | X-02 | End-to-end demo rehearsal | TODO |  | |  |
 | 68 | X-03 | README | IN PROGRESS | README.md written with all 11 sections; clean-clone run on a second machine NOT done | (this commit) | render.yaml and vercel.json are not in the repo yet (X-04/X-05) |
@@ -132,7 +132,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | ML-02 YOLOv8n | not found without Roboflow key | - | - | stock COCO yolov8n (elephant only) in edge/models and backend/models/wildlife (not committed) | /api/health wildlife_yolo true; photo check: real elephant 0.92, blank image none | BLOCKED (needs ROBOFLOW_API_KEY, H-07b) |
 | ML-03 Rain LSTM | Open-Meteo archive 2000-2025, 14 districts, 132,958 rows (CC BY 4.0 data) | local CPU | RMSE 12.18 / MAE 6.32 mm vs persistence 15.10 / 8.21 and climatology 13.84 / 8.56 (2023-2025): MET | backend/models/weather/rain_lstm.onnx + _meta.json | forecast_method api+lstm, lstm_rain_mm per day | DONE |
 | ML-04 Flood RF | same weather data; labels from the rule engine (label_source rules) | local CPU | accuracy 0.973 (target 0.85) MET; macro F1 0.644 (target 0.75) MISSED, severe class has 5 train samples | backend/models/weather/flood_rf.onnx + _meta.json | risk method random_forest + probabilities; label_source is in flood_rf_meta.json and ML-04_metrics.json, not in the API (field not in contract) | DONE (target partly missed) |
-| ML-05 Sentence-BERT | pretrained all-MiniLM-L6-v2 via fastembed | - | not evaluated yet | - | embeddings check ok (384 dims) | TODO |
+| ML-05 Sentence-BERT | pretrained all-MiniLM-L6-v2 via fastembed | - | top-3 hit rate 10/10 vs TF-IDF 8/10 (target 8/10): MET on a small Claude-drafted set | ml/scripts/eval_forum_search.py, ml/results/forum_search_eval.md | embeddings check ok (384 dims) | DONE |
 Hardware: NVIDIA GeForce RTX 4060 Laptop GPU detected (CUDA training possible locally).
 
 ## Demo readiness (X-02 script, rows 1-14)
@@ -165,6 +165,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 | Date | Steps completed | Notes |
 |---|---|---|
 | 2026-11-14 | all remaining frontend pages written (P-02, P-03, P-20, advisory, schemes, history, review queue, manage schemes, cameras, forum, equipment, news) | lint 0 errors, build ok; backend pytest 18 passed; test_weather_api made hermetic (monkeypatches lstm/rf off) because ML-03/04 models are now present |
+| 2026-11-14 | live API check, demo data, ML-05 | 17 endpoints used by the new pages returned 200 with demo tokens (in-process TestClient against the real database); `seed_demo.py data` seeded forum (3 posts, 2 replies), equipment (2), 1 camera, news refresh (26 items fetched; one feed, Down To Earth, failed XML parsing: H-08 review); ML-05 measured |
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
 
 

@@ -1,5 +1,5 @@
 ﻿# KrishiMitra v2 Build Progress
-_Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep, M-07 · pytest: 18 passed (placeholder Supabase env; fake DB)_
+_Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep, M-07 · pytest: 18 passed (fake DB)_
 
 ## At a glance
 | Phase | Steps | Done / total | Status |
@@ -7,7 +7,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Cleanup C | C-01..C-07 | 7 / 7 | DONE |
 | Database D | D-01..D-06 | 6 / 6 | DONE |
 | Backend core B | B-01..B-10 | 10 / 10 | DONE |
-| Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 6 / 12 | F-07/F-08/P-01 await browser checks (need Supabase) |
+| Frontend foundation | F-01..F-08, P-01..P-03, P-20 | 6 / 12 | all pages written; F-07/F-08/P-01..P-03/P-20 await browser checks (Supabase is now live, so Claude can run them) |
 | Weather W | W-01..W-07 | 6 / 7 | W-07 page TODO |
 | Plantation A | A-01..A-07 | 4 / 7 | backend done; pages TODO |
 | Monitoring M | M-01..M-08 | 5 / 8 | M-04, M-07, M-08 TODO |
@@ -18,7 +18,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | Expo E | E-01..E-09 | 0 / 9 | SKIPPED (later phase) |
 
 ## Next up
-- Claude: P-02, P-03, P-20 pages; browser checks of F-07/F-08/P-01 against live backend; ML-01 export and integration when training finishes; ML-03 LSTM; seed demo data (farms, forum, equipment, camera, news refresh)
+- Claude: browser checks of every page of F-07/F-08/P-01 against live backend; ML-01 export and integration when training finishes; ML-03 LSTM; seed demo data (farms, forum, equipment, camera, news refresh)
 - Waiting on humans: Roboflow key for ML-02 (H-07b); real logo (H-13); before deploy: regenerate Supabase secret key (it was pasted in chat), Render/Vercel accounts (H-17)
 
 ## Step log
@@ -56,9 +56,9 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 30 | F-07 | Stub pages, routes, providers | IN PROGRESS (build/lint ok, browser check pending) | npm run build -> built in; npm run lint -> exit 0 (1 expected warning). Browser checks (sign-in, role nav, redirects) NOT yet run: need Supabase | (this commit) | |
 | 31 | F-08 | Installable PWA | IN PROGRESS (build/lint ok, browser check pending) | npm run build + preview: manifest.webmanifest, sw.js, both icons -> HTTP 200; manifest parsed in browser (name, 3 icons); landing page renders | (this commit) | service-worker activation and offline mode NOT verified (embedded browser refuses SW registration): check once in real Chrome. Icons are generated PLACEHOLDERS (H-13 still open for the real logo) |
 | 32 | P-01 | Farms page | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | browser check (add/edit/select farm) pending Supabase |
-| 33 | P-02 | Profile page | TODO |  | |  |
-| 34 | P-03 | Notifications page | TODO |  | |  |
-| 35 | P-20 | Users and Roles page (admin) | TODO |  | |  |
+| 33 | P-02 | Profile page | IN PROGRESS (build/lint ok, browser check pending) | npm run build ok; npm run lint exit 0 | (this commit) | includes ntfy topic setup |
+| 34 | P-03 | Notifications page | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | |
+| 35 | P-20 | Users and Roles page (admin) | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | |
 | 36 | W-01 | Risk engine | DONE | pytest tests/test_risk_engine.py -> 1 passed | (this commit) |  |
 | 37 | W-02 | Weather client | DONE | live: _open_meteo -> open-meteo 7 daily/30 past with numeric fields; _met_no -> met-norway 7 daily | (this commit) | DB-cache path (get_weather) not run: needs migration 006 (D-03) |
 | 38 | W-03 | Forecast model loader | DONE | forecast_model check -> False False high | (this commit) |  |
@@ -68,19 +68,19 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 42 | W-07 / P-04 | Weather page | IN PROGRESS | build ok, lint exit 0 | (this commit) | Weather page (reference) in; browser check pending Supabase |
 | 43 | A-01 | Crop data, rule base, rule engine | DONE | pytest tests/test_advisory_engine.py -> 3 passed | (this commit) | agronomy text is DRAFT (H-05) |
 | 44 | A-02 | Advisory router | DONE | pytest  -> 9 passed | (this commit) | live check pending B-10 token |
-| 45 | A-03 / P-05, P-06 | Crop Recommendation and Farm Advisory pages | TODO |  | |  |
+| 45 | A-03 / P-05, P-06 | Crop Recommendation and Farm Advisory pages | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | Farm Advisory page written against GET /farms/{id}/advisory and /advisories |
 | 46 | A-04 | Scheme recommender service | DONE | pytest tests/test_scheme_recommender.py -> 1 passed | (this commit) |  |
 | 47 | A-05 | Schemes router | DONE | pytest  -> 11 passed | (this commit) | live check pending DB |
-| 48 | A-06 / P-07 | Schemes page with recommendations | TODO |  | |  |
-| 49 | A-07 / P-08 | Manage Schemes page | TODO |  | |  |
+| 48 | A-06 / P-07 | Schemes page with recommendations | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0; no hardcoded localhost left in src | (this commit) | rewritten to use recommendSchemes API |
+| 49 | A-07 / P-08 | Manage Schemes page | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | |
 | 50 | M-01 | Disease model loader | DONE | model_info() -> available False, 'No disease model files found' (expected before ML-01) | (this commit) |  |
 | 51 | M-02 | Disease router | DONE | 'disease' in LOADED_ROUTERS -> True | (this commit) |  |
 | 52 | M-03 | Officer router and disease flow test | DONE | python -m pytest -q -> 12 passed | (this commit) | live check needs ML-01 model + token |
-| 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | IN PROGRESS | Disease page + DiseaseResult (reference) in; build ok, lint exit 0. P-10 history, P-11 review queue pages not written; browser check pending | (this commit) | |
+| 53 | M-04 / P-09, P-10, P-11 | Disease Detection, History, Review Queue pages | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | all three pages written |
 | 54 | M-05 | YOLOv8 ONNX inference helper | DONE | synthetic tensor -> (1, 3, 640, 640) [elephant 0.9 box 540,280,740,440] | (this commit) |  |
 | 55 | M-06 | Wildlife router | DONE | python -m pytest -q -> 13 passed | (this commit) | live check needs DB |
 | 56 | M-07 | Edge detector | IN PROGRESS | files + edge/.venv done; stock COCO yolov8n.onnx exported (edge/models, backend/models/wildlife; not committed). Backend photo check via yolo_onnx.detect: real elephant photo -> elephant 0.92, blank image -> []. NOT yet run: detector.py loop, event POST, outbox retry (need Supabase DB + camera key) | (see commit) | |
-| 57 | M-08 / P-12, P-13 | Cameras and Wildlife Alerts pages | IN PROGRESS | Wildlife Alerts page (reference) in; build ok, lint exit 0. P-12 Cameras page (spec only) not written | (this commit) | |
+| 57 | M-08 / P-12, P-13 | Cameras and Wildlife Alerts pages | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | Cameras page shows the key once after add or rotate |
 | 58 | S-01 | Embeddings service | DONE | live fastembed check -> 384 [0.48 -0.05] (related pair > unrelated) | (this commit) | model downloaded OK; not yet measured on Render memory |
 | 59 | S-02 | Forum router | DONE | python -m pytest -q -> 14 passed | (this commit) |  |
 | 60 | S-03 | Booking scheduler | DONE | pytest tests/test_booking_scheduler.py -> 1 passed | (this commit) |  |
@@ -88,7 +88,7 @@ _Last updated: 2026-11-14 · Branch: v2-rebuild · Current step: ML-01 data prep
 | 62 | S-05 | News | DONE | categorise/is_relevant -> weather market False True | (this commit) | refresh_news and /api/news live check need DB + H-08 feed review |
 | 63 | S-06 | Dashboard router | DONE | python -m pytest -q -> 17 passed | (this commit) |  |
 | 64 | S-07 | Jobs router, re-embedding script | DONE | python -m pytest -q -> 18 passed | (this commit) |  |
-| 65 | S-08 / P-14 to P-19 | Forum, post, Equipment, My Equipment, News, Home pages | TODO |  | |  |
+| 65 | S-08 / P-14 to P-19 | Forum, post, Equipment, My Equipment, News, Home pages | IN PROGRESS (build/lint ok, browser check pending) | build ok, lint exit 0 | (this commit) | all pages written; browser checks pending |
 | any time | ML-01 | Plantation disease CNN | TODO |  | |  |
 | any time | ML-02 | YOLOv8 wildlife detector | TODO |  | |  |
 | after W-01 | ML-03 | Rain LSTM | DONE | trained locally (CPU, 26 y Open-Meteo archive, 14 districts); metrics ml/results/ML-03_metrics.json; GET /api/weather/forecast -> forecast_method api+lstm with lstm_rain_mm per day; /api/health rain_lstm true | (this commit) | RMSE 12.18 vs persistence 15.10 / climatology 13.84 mm; MAE 6.32 vs 8.21 / 8.56 on 2023-2025: target MET |
@@ -164,6 +164,7 @@ Frontend URL: - · Backend URL: - · API docs: - · Last deploy: - · Env var na
 ## Session log
 | Date | Steps completed | Notes |
 |---|---|---|
+| 2026-11-14 | all remaining frontend pages written (P-02, P-03, P-20, advisory, schemes, history, review queue, manage schemes, cameras, forum, equipment, news) | lint 0 errors, build ok; backend pytest 18 passed; test_weather_api made hermetic (monkeypatches lstm/rf off) because ML-03/04 models are now present |
 | 2026-11-13 | C-01, tracker, CLAUDE.md | plan unpacked to docs/plan/, brief saved as docs/plan/CLAUDE_CODE_BRIEF.md |
 
 

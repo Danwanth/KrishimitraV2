@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { districtLabel, optionLabel } from "../lib/constants";
 
 const SOIL_TYPES = ["laterite", "loamy", "clay", "sandy"];
 const REGIONS = [
@@ -16,6 +18,7 @@ const REGIONS = [
 const FARMER_CATEGORIES = ["all", "small", "marginal", "SC/ST"];
 
 export default function AdvisoryForm({ onSubmit, loading }) {
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     soil_type: "laterite",
     rainfall: 2500,
@@ -39,13 +42,13 @@ export default function AdvisoryForm({ onSubmit, loading }) {
       className="bg-white rounded-2xl shadow-lg p-6 md:p-8 space-y-5"
     >
       <h2 className="text-xl font-semibold text-green-800 flex items-center gap-2">
-        <span>🌱</span> Land &amp; Farmer Details
+        <span>🌱</span> {t("cropForm.title")}
       </h2>
 
       {/* Soil Type */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Soil Type
+          {t("cropForm.soil")}
         </label>
         <select
           name="soil_type"
@@ -55,7 +58,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
         >
           {SOIL_TYPES.map((s) => (
             <option key={s} value={s}>
-              {s.charAt(0).toUpperCase() + s.slice(1)}
+              {optionLabel("soil", s)}
             </option>
           ))}
         </select>
@@ -64,7 +67,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
       {/* Rainfall */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Annual Rainfall (mm)
+          {t("cropForm.rainfall")}
         </label>
         <input
           type="number"
@@ -80,7 +83,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
       {/* Altitude */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Altitude (metres above sea level)
+          {t("cropForm.altitude")}
         </label>
         <input
           type="number"
@@ -96,7 +99,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
       {/* Region */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Region / District
+          {t("cropForm.region")}
         </label>
         <select
           name="region"
@@ -106,7 +109,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
         >
           {REGIONS.map((r) => (
             <option key={r} value={r}>
-              {r}
+              {r === "All Kerala" ? t("cropForm.allKerala") : districtLabel(r)}
             </option>
           ))}
         </select>
@@ -115,7 +118,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
       {/* Farmer Category */}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Farmer Category
+          {t("cropForm.category")}
         </label>
         <select
           name="farmer_category"
@@ -125,9 +128,7 @@ export default function AdvisoryForm({ onSubmit, loading }) {
         >
           {FARMER_CATEGORIES.map((c) => (
             <option key={c} value={c}>
-              {c === "all"
-                ? "All Categories"
-                : c.charAt(0).toUpperCase() + c.slice(1)}
+              {c === "all" ? t("cropForm.allCategories") : optionLabel("farmerCategory", c)}
             </option>
           ))}
         </select>
@@ -156,10 +157,10 @@ export default function AdvisoryForm({ onSubmit, loading }) {
                 d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
               />
             </svg>
-            Analysing…
+            {t("cropForm.analysing")}
           </span>
         ) : (
-          "Get Recommendations"
+          t("cropForm.submit")
         )}
       </button>
     </form>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { supabase } from "../lib/supabaseClient";
+import LanguageToggle from "../components/common/LanguageToggle";
 
 const KERALA_PLACES = [
   // Alappuzha
@@ -184,6 +186,7 @@ const KERALA_PLACES = [
 ];
 
 export default function LandingPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -238,19 +241,19 @@ export default function LandingPage() {
       // ==============================
 
       if (!form.email || !form.password) {
-        setError("Please fill in all required fields.");
+        setError(t("auth.errRequired"));
         setLoading(false);
         return;
       }
 
       if (!isLogin && !form.name) {
-        setError("Please enter your name.");
+        setError(t("auth.errName"));
         setLoading(false);
         return;
       }
 
       if (!isLogin && !form.region) {
-        setError("Please select your district or place.");
+        setError(t("auth.errPlace"));
         setLoading(false);
         return;
       }
@@ -305,7 +308,7 @@ export default function LandingPage() {
       }
 
       if (!data.user) {
-        setError("Account could not be created.");
+        setError(t("auth.errCreate"));
         setLoading(false);
         return;
       }
@@ -325,9 +328,7 @@ export default function LandingPage() {
       // If email confirmation is enabled,
       // there will be no session yet.
       if (!data.session) {
-        setError(
-          "Account created. Please check your email to confirm your account."
-        );
+        setError(t("auth.checkEmail"));
 
         setLoading(false);
         return;
@@ -339,16 +340,18 @@ export default function LandingPage() {
     } catch (err) {
       console.error("Authentication error:", err);
 
-      setError(
-        "Something went wrong. Please try again."
-      );
+      setError(t("common.somethingWrongRetry"));
 
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-900 via-green-800 to-green-900 flex">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-900 via-green-800 to-green-900 flex relative">
+
+      <div className="absolute top-4 right-4 z-10">
+        <LanguageToggle variant="light" />
+      </div>
 
       {/* =========================================
           LEFT — BRANDING
@@ -364,7 +367,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="text-xl text-emerald-200 mb-8 leading-relaxed">
-            AI-powered plantation intelligence for Kerala farmers.
+            {t("auth.heroTagline")}
           </p>
 
         
@@ -390,14 +393,14 @@ export default function LandingPage() {
             </h1>
 
             <p className="text-emerald-200 text-sm mt-1">
-              Plantation Intelligence for Kerala Farmers
+              {t("auth.mobileTagline")}
             </p>
 
           </div>
 
           {/* AUTH CARD */}
 
-          <div className="bg-white rounded-2xl shadow-2xl p-8">
+          <div className="km-rise bg-white rounded-2xl shadow-2xl p-8">
 
             {/* =========================================
                 LOGIN / SIGNUP TOGGLE
@@ -418,7 +421,7 @@ export default function LandingPage() {
                     : "text-gray-500 hover:text-gray-700"
                 }`}
               >
-                Log In
+                {t("auth.loginTab")}
               </button>
 
               <button
@@ -434,7 +437,7 @@ export default function LandingPage() {
                     : "text-gray-500 hover:text-gray-700"
                 }`}
               >
-                Sign Up
+                {t("auth.signupTab")}
               </button>
 
             </div>
@@ -444,15 +447,11 @@ export default function LandingPage() {
             ========================================= */}
 
             <h2 className="text-xl font-semibold text-gray-800 mb-1">
-              {isLogin
-                ? "Welcome back"
-                : "Create your account"}
+              {isLogin ? t("auth.welcomeBack") : t("auth.createTitle")}
             </h2>
 
             <p className="text-sm text-gray-500 mb-6">
-              {isLogin
-                ? "Sign in to access your dashboard"
-                : "Join KrishiMitra — it's free for all farmers"}
+              {isLogin ? t("auth.loginSubtitle") : t("auth.signupSubtitle")}
             </p>
 
             {/* =========================================
@@ -482,7 +481,7 @@ export default function LandingPage() {
                 <div>
 
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Full Name
+                    {t("auth.fullName")}
                   </label>
 
                   <input
@@ -490,7 +489,7 @@ export default function LandingPage() {
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="e.g. Rajan Menon"
+                    placeholder={t("auth.namePlaceholder")}
                     disabled={loading}
                     className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none disabled:bg-gray-100"
                   />
@@ -505,7 +504,7 @@ export default function LandingPage() {
               <div>
 
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Email
+                  {t("auth.email")}
                 </label>
 
                 <input
@@ -527,7 +526,7 @@ export default function LandingPage() {
               <div>
 
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Password
+                  {t("auth.password")}
                 </label>
 
                 <input
@@ -550,7 +549,7 @@ export default function LandingPage() {
                 <div className="relative">
 
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Your District / Place
+                    {t("auth.place")}
                   </label>
 
                   <input
@@ -571,7 +570,7 @@ export default function LandingPage() {
                       setShowPlaces(true);
                     }}
                     onFocus={() => setShowPlaces(true)}
-                    placeholder="Search your place..."
+                    placeholder={t("auth.placeSearch")}
                     disabled={loading}
                     autoComplete="off"
                     className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none disabled:bg-gray-100"
@@ -597,7 +596,7 @@ export default function LandingPage() {
                         ))
                       ) : (
                         <div className="px-3 py-3 text-sm text-gray-500">
-                          No places found.
+                          {t("auth.noPlaces")}
                         </div>
                       )}
 
@@ -619,10 +618,10 @@ export default function LandingPage() {
                 className="w-full bg-green-700 hover:bg-green-800 disabled:bg-green-500 disabled:cursor-not-allowed text-white font-medium rounded-lg px-4 py-2.5 text-sm transition-colors"
               >
                 {loading
-                  ? "Please wait..."
+                  ? t("common.pleaseWait")
                   : isLogin
-                    ? "Sign In"
-                    : "Create Account"}
+                    ? t("auth.signIn")
+                    : t("auth.createAccount")}
               </button>
 
             </form>
@@ -632,7 +631,7 @@ export default function LandingPage() {
           {/* FOOTER */}
 
           <p className="text-center text-emerald-300 text-xs mt-6">
-            Built for Kerala's farming community 🇮🇳
+            {t("auth.footer")} 🇮🇳
           </p>
 
         </div>

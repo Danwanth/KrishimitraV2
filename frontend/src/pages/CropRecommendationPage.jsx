@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { getAdvisory } from "../api";
 import AdvisoryForm from "../components/AdvisoryForm";
 import AdvisoryResults from "../components/AdvisoryResults";
 
 export default function CropRecommendationPage() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [advisories, setAdvisories] = useState(null);
@@ -25,7 +27,7 @@ export default function CropRecommendationPage() {
       setError(
         err.response?.data?.detail ||
           err.message ||
-          "Something went wrong. Is the backend running?"
+          t("common.somethingWrongRetry")
       );
     } finally {
       setLoading(false);
@@ -35,9 +37,9 @@ export default function CropRecommendationPage() {
   return (
     <>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Crop Recommendation</h1>
+        <h1 className="text-2xl font-bold text-gray-800">{t("nav.crops")}</h1>
         <p className="text-sm text-gray-500 mt-1">
-          Enter your land parameters to find the best plantation crops for your area.
+          {t("crops.subtitle")}
         </p>
       </div>
 
@@ -53,7 +55,7 @@ export default function CropRecommendationPage() {
         <div className="lg:col-span-7 space-y-6">
           {error && (
             <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 text-sm">
-              <strong>Error:</strong> {error}
+              <strong>{t("common.error")}:</strong> {error}
             </div>
           )}
 
@@ -61,11 +63,10 @@ export default function CropRecommendationPage() {
             <div className="bg-white rounded-2xl shadow p-10 text-center">
               <p className="text-5xl mb-4">🌾</p>
               <h2 className="text-lg font-semibold text-gray-700 mb-2">
-                No recommendations yet
+                {t("crops.emptyTitle")}
               </h2>
               <p className="text-gray-500 text-sm max-w-sm mx-auto">
-                Fill in your soil type, rainfall, and altitude to see which
-                plantation crops are best suited for your land.
+                {t("crops.emptyHint")}
               </p>
             </div>
           )}

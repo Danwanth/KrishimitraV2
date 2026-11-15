@@ -40,9 +40,14 @@
   --color-bark-900: #4a4339;
 
   /* Typography */
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
-  --font-body:    "Inter", system-ui, sans-serif;
+  /* Noto Sans Malayalam is the fallback, so Malayalam letters use it and English keeps Inter / Space Grotesk. */
+  --font-heading: "Space Grotesk", "Noto Sans Malayalam", system-ui, sans-serif;
+  --font-body:    "Inter", "Noto Sans Malayalam", system-ui, sans-serif;
 }
+
+/* Malayalam letters are taller; give lines a little more room and stop uppercase-tracking from spreading glyphs apart. */
+html[lang="ml"] body { line-height: 1.65; }
+html[lang="ml"] .uppercase { text-transform: none; letter-spacing: 0; }
 
 /* ── Base ───────────────────────────────────────────────────────── */
 
@@ -67,4 +72,87 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--color-plantation-400) !important;
   box-shadow: 0 0 0 3px rgba(109, 150, 112, 0.15);
   outline: none;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────
+   Lightweight on purpose (the app will be ported to mobile):
+   - CSS only, no animation library, no JS timers
+   - only opacity and transform are animated (GPU-composited, no layout work)
+   - short durations (120-250 ms), entrance animations run once
+   - everything is switched off when the OS asks for reduced motion
+   Mobile mapping: km-rise = fade + translateY, km-pop = spring scale, km-press = Pressable scale. */
+
+@theme {
+  --ease-km-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --km-fast: 120ms;
+  --km-base: 220ms;
+}
+
+@keyframes km-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes km-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes km-pop {
+  0%   { transform: scale(0.6); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes km-drop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.km-rise { animation: km-rise var(--km-base) var(--ease-km-out) both; }
+.km-fade { animation: km-fade var(--km-base) ease-out both; }
+.km-pop  { animation: km-pop 260ms var(--ease-km-out) both; }
+.km-drop { animation: km-drop var(--km-fast) var(--ease-km-out) both; }
+
+/* Page entrance: the page's top-level blocks (header, cards, list rows) rise one after another.
+   Delays are capped after the 8th block so long lists never wait. */
+.km-page > div > *,
+.km-list > * {
+  animation: km-rise var(--km-base) var(--ease-km-out) both;
+  animation-delay: 280ms;
+}
+.km-page > div > *:nth-child(1), .km-list > *:nth-child(1) { animation-delay: 0ms; }
+.km-page > div > *:nth-child(2), .km-list > *:nth-child(2) { animation-delay: 35ms; }
+.km-page > div > *:nth-child(3), .km-list > *:nth-child(3) { animation-delay: 70ms; }
+.km-page > div > *:nth-child(4), .km-list > *:nth-child(4) { animation-delay: 105ms; }
+.km-page > div > *:nth-child(5), .km-list > *:nth-child(5) { animation-delay: 140ms; }
+.km-page > div > *:nth-child(6), .km-list > *:nth-child(6) { animation-delay: 175ms; }
+.km-page > div > *:nth-child(7), .km-list > *:nth-child(7) { animation-delay: 210ms; }
+.km-page > div > *:nth-child(8), .km-list > *:nth-child(8) { animation-delay: 245ms; }
+
+/* Press feedback for buttons and tappable cards. In the base layer, so Tailwind utilities still win. */
+@layer base {
+  button, .km-press {
+    transition: transform var(--km-fast) ease-out, background-color 150ms, color 150ms, border-color 150ms, box-shadow 150ms, opacity 150ms;
+  }
+  button:not(:disabled):active, .km-press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Utilities such as transition-colors list only colour properties; keep the press scale eased as well. */
+button {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+}
+
+/* Tappable cards lift slightly on hover (pointer devices only, so touch screens never get a sticky hover). */
+@media (hover: hover) {
+  .km-lift { transition: transform var(--km-base) var(--ease-km-out), box-shadow var(--km-base) ease-out, border-color 150ms; }
+  .km-lift:hover { transform: translateY(-2px); box-shadow: 0 6px 16px -8px rgba(24, 47, 34, 0.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

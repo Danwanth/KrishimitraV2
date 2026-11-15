@@ -1,3 +1,5 @@
+import i18n from "../i18n";
+
 export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export const DISTRICTS = [
@@ -32,5 +34,12 @@ export const SEVERITY_STYLES = {
   info: "bg-blue-50 text-blue-800 border-blue-200", warning: "bg-yellow-50 text-yellow-800 border-yellow-200",
   critical: "bg-red-50 text-red-800 border-red-200",
 };
-export const cropLabel = (value) => CROPS.find((c) => c.value === value)?.label || value;
 export const titleCase = (s) => String(s || "").replace(/_/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+
+// Display labels in the current interface language. The stored/API value never changes.
+// group: crops | districts | soil | farmerCategory | animals | equipment | forumCategory | newsCategory | risk | role
+export const optionLabel = (group, value) =>
+  value ? i18n.t(`options.${group}.${value}`, { defaultValue: titleCase(value) }) : "";
+export const cropLabel = (value) =>
+  i18n.t(`options.crops.${value}`, { defaultValue: CROPS.find((c) => c.value === value)?.label || value });
+export const districtLabel = (value) => optionLabel("districts", value);

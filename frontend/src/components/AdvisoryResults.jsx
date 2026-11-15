@@ -1,12 +1,14 @@
+import { useTranslation } from "react-i18next";
 /**
  * Displays crop advisory results as cards with match quality bars.
  */
 export default function AdvisoryResults({ advisories }) {
+  const { t } = useTranslation();
   if (!advisories || advisories.length === 0) {
     return (
       <div className="bg-white rounded-2xl shadow-lg p-6 text-center text-gray-500">
-        <p className="text-lg">🌾 No matching crops found for these conditions.</p>
-        <p className="text-sm mt-1">Try adjusting soil type, rainfall, or altitude.</p>
+        <p className="text-lg">🌾 {t("cropResults.noneTitle")}</p>
+        <p className="text-sm mt-1">{t("cropResults.noneHint")}</p>
       </div>
     );
   }
@@ -14,7 +16,7 @@ export default function AdvisoryResults({ advisories }) {
   return (
     <div className="space-y-4">
       <h2 className="text-xl font-semibold text-green-800 flex items-center gap-2">
-        <span>🌿</span> Recommended Crops ({advisories.length})
+        <span>🌿</span> {t("cropResults.title", { count: advisories.length })}
       </h2>
 
       {advisories.map((crop) => (
@@ -34,7 +36,7 @@ export default function AdvisoryResults({ advisories }) {
                   : "bg-orange-100 text-orange-800"
               }`}
             >
-              {crop.match_quality}% match
+              {t("cropResults.match", { pct: crop.match_quality })}
             </span>
           </div>
 
@@ -58,7 +60,7 @@ export default function AdvisoryResults({ advisories }) {
           {/* Varieties */}
           <div>
             <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
-              Recommended Varieties
+              {t("cropResults.varieties")}
             </span>
             <div className="flex flex-wrap gap-1.5 mt-1">
               {crop.recommended_varieties.map((v) => (

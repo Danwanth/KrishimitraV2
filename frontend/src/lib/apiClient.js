@@ -1,6 +1,7 @@
 import axios from "axios";
 import { API_BASE_URL } from "./constants";
 import { supabase } from "./supabaseClient";
+import i18n from "../i18n";
 
 // The ONLY axios instance in the app. Every file in src/api/ imports this.
 export const api = axios.create({ baseURL: `${API_BASE_URL}/api`, timeout: 30000 });
@@ -19,10 +20,10 @@ api.interceptors.response.use(
   async (error) => {
     const status = error.response?.status;
     const detail = error.response?.data?.detail;
-    let message = "Something went wrong. Please try again.";
+    let message = i18n.t("common.somethingWrongRetry");
     if (typeof detail === "string") message = detail;
     else if (Array.isArray(detail) && detail[0]?.msg) message = detail[0].msg.replace(/^Value error, /, "");
-    else if (!error.response) message = "Cannot reach the server. Check your internet connection.";
+    else if (!error.response) message = i18n.t("common.offline");
     if (status === 401) await supabase.auth.signOut();          // token expired or invalid: back to login
     const err = new Error(message);
     err.status = status;

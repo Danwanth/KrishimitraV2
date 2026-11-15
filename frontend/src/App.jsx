@@ -1,34 +1,39 @@
+import { lazy, Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { RequireAuth, RequireFarm, RequireRole } from "./components/common/Guards";
 import DashboardLayout from "./layouts/DashboardLayout";
+import { LoadingState } from "./components/common/StateViews";
 import LandingPage from "./pages/LandingPage";
-import HomePage from "./pages/HomePage";
-import FarmsPage from "./pages/FarmsPage";
-import AdvisoryPage from "./pages/AdvisoryPage";
-import CropRecommendationPage from "./pages/CropRecommendationPage";
-import SchemesPage from "./pages/SchemesPage";
-import WeatherPage from "./pages/WeatherPage";
-import DiseasePredictionPage from "./pages/DiseasePredictionPage";
-import DiseaseHistoryPage from "./pages/DiseaseHistoryPage";
-import WildlifePage from "./pages/WildlifePage";
-import CamerasPage from "./pages/CamerasPage";
-import ForumPage from "./pages/ForumPage";
-import ForumPostPage from "./pages/ForumPostPage";
-import EquipmentPage from "./pages/EquipmentPage";
-import MyEquipmentPage from "./pages/MyEquipmentPage";
-import NewsPage from "./pages/NewsPage";
-import NotificationsPage from "./pages/NotificationsPage";
-import ProfilePage from "./pages/ProfilePage";
-import ReviewQueuePage from "./pages/officer/ReviewQueuePage";
-import ManageSchemesPage from "./pages/officer/ManageSchemesPage";
-import UsersPage from "./pages/admin/UsersPage";
+const HomePage = lazy(() => import("./pages/HomePage"));
+const FarmsPage = lazy(() => import("./pages/FarmsPage"));
+const AdvisoryPage = lazy(() => import("./pages/AdvisoryPage"));
+const CropRecommendationPage = lazy(() => import("./pages/CropRecommendationPage"));
+const SchemesPage = lazy(() => import("./pages/SchemesPage"));
+const WeatherPage = lazy(() => import("./pages/WeatherPage"));
+const DiseasePredictionPage = lazy(() => import("./pages/DiseasePredictionPage"));
+const DiseaseHistoryPage = lazy(() => import("./pages/DiseaseHistoryPage"));
+const WildlifePage = lazy(() => import("./pages/WildlifePage"));
+const CamerasPage = lazy(() => import("./pages/CamerasPage"));
+const ForumPage = lazy(() => import("./pages/ForumPage"));
+const ForumPostPage = lazy(() => import("./pages/ForumPostPage"));
+const EquipmentPage = lazy(() => import("./pages/EquipmentPage"));
+const MyEquipmentPage = lazy(() => import("./pages/MyEquipmentPage"));
+const NewsPage = lazy(() => import("./pages/NewsPage"));
+const NotificationsPage = lazy(() => import("./pages/NotificationsPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const ReviewQueuePage = lazy(() => import("./pages/officer/ReviewQueuePage"));
+const ManageSchemesPage = lazy(() => import("./pages/officer/ManageSchemesPage"));
+const UsersPage = lazy(() => import("./pages/admin/UsersPage"));
 
 const STAFF = ["officer", "admin"];
 const withFarm = (page) => <RequireFarm>{page}</RequireFarm>;
 
 export default function App() {
+  const { t } = useTranslation();
   return (
     <BrowserRouter>
+      <Suspense fallback={<LoadingState label={t("common.loadingPage")} />}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/app" element={<RequireAuth><DashboardLayout /></RequireAuth>}>
@@ -56,6 +61,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

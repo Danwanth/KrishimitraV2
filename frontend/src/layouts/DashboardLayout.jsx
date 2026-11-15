@@ -1,16 +1,22 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Suspense, useState } from "react";
+import { LoadingState } from "../components/common/StateViews";
 import FarmSwitcher from "../components/common/FarmSwitcher";
 import NotificationBell from "../components/common/NotificationBell";
+import { useTranslation } from "react-i18next";
+import LanguageToggle from "../components/common/LanguageToggle";
 import { useAuth } from "../context/AuthContext";
+import { districtLabel } from "../lib/constants";
 import { navForRole } from "./navItems";
 
 export default function DashboardLayout() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const { profile, role, signOut } = useAuth();
-  const user = { name: profile?.name || "Farmer", region: profile?.district || profile?.region };
+  const user = { name: profile?.name || t("layout.defaultName"), region: profile?.district ? districtLabel(profile.district) : profile?.region };
 
   const handleLogout = async () => {
     await signOut();
@@ -30,7 +36,7 @@ export default function DashboardLayout() {
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="lg:hidden p-2 rounded-lg hover:bg-green-700 transition"
-            aria-label="Toggle menu"
+            aria-label={t("layout.toggleMenu")}
           >
             <svg
               className="w-5 h-5"
@@ -56,13 +62,14 @@ export default function DashboardLayout() {
             </svg>
           </button>
 
-          <div>
+          {/* brand text is hidden on phones to leave room for the language switch and farm picker */}
+          <div className="hidden sm:block">
             <h1 className="text-lg font-semibold tracking-tight">
               KrishiMitra
             </h1>
 
             <p className="text-xs text-green-300 hidden sm:block">
-              Plantation Intelligence Platform
+              {t("layout.tagline")}
             </p>
           </div>
 
@@ -72,6 +79,7 @@ export default function DashboardLayout() {
         {/* User */}
         <div className="flex items-center gap-2 sm:gap-4">
 
+          <LanguageToggle />
           <FarmSwitcher />
           <NotificationBell />
 
@@ -82,9 +90,9 @@ export default function DashboardLayout() {
 
           <button
             onClick={handleLogout}
-            className="text-xs font-medium bg-green-700 hover:bg-green-600 px-3 py-2 rounded-lg transition"
+            className="hidden sm:block text-xs font-medium bg-green-700 hover:bg-green-600 px-3 py-2 rounded-lg transition"
           >
-            Log out
+            {t("layout.logout")}
           </button>
 
         </div>
@@ -98,7 +106,7 @@ export default function DashboardLayout() {
         {/* Mobile overlay */}
         {sidebarOpen && (
           <div
-            className="fixed inset-0 bg-black/30 z-30 lg:hidden"
+            className="fixed inset-0 bg-black/30 z-30 lg:hidden km-fade"
             onClick={() => setSidebarOpen(false)}
           />
         )}
@@ -116,7 +124,7 @@ export default function DashboardLayout() {
             bg-white
             border-r border-gray-200
             flex flex-col
-            transition-transform duration-200
+            transition-transform duration-200 ease-out
             ${
               sidebarOpen
                 ? "translate-x-0"
@@ -131,7 +139,7 @@ export default function DashboardLayout() {
             {navForRole(role).map((section) => (
               <div key={section.title} className="mb-5">
                 <p className="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                  {section.title}
+                  {t(section.title)}
                 </p>
                 <div className="space-y-1">
                   {section.items.map((item) => (
@@ -147,7 +155,7 @@ export default function DashboardLayout() {
                         }`
                       }
                     >
-                      {item.label}
+                      {t(item.label)}
                     </NavLink>
                   ))}
                 </div>
@@ -158,7 +166,18 @@ export default function DashboardLayout() {
 
 
           {/* Sidebar Bottom */}
-          <div className="border-t border-gray-100 p-4">
+          <div className="border-t border-gray-100 p-4 space-y-3">
+
+            {/* phones: profile and log out live here because the header has no room */}
+            <div className="sm:hidden flex items-center justify-between gap-2">
+              <NavLink to="/app/profile" onClick={() => setSidebarOpen(false)} className="min-w-0">
+                <p className="text-sm font-medium text-gray-800 truncate">{user.name}</p>
+                {user.region && <p className="text-xs text-gray-500 truncate">{user.region}</p>}
+              </NavLink>
+              <button onClick={handleLogout} className="shrink-0 text-xs font-medium bg-green-700 hover:bg-green-600 text-white px-3 py-2 rounded-lg">
+                {t("layout.logout")}
+              </button>
+            </div>
 
             <div className="bg-gray-50 rounded-lg px-3 py-3">
 
@@ -167,7 +186,7 @@ export default function DashboardLayout() {
               </p>
 
               <p className="text-[11px] text-gray-400 mt-0.5">
-                Plantation Intelligence Platform
+                {t("layout.tagline")}
               </p>
 
             </div>
@@ -181,7 +200,12 @@ export default function DashboardLayout() {
         <main className="flex-1 min-w-0 overflow-y-auto">
 
           <div className="w-full px-5 sm:px-7 lg:px-10 py-7">
-            <Outlet />
+            <Suspense fallback={<LoadingState label={t("common.loadingPage")} />}>
+              {/* keyed by path so each page plays its entrance once */}
+              <div key={pathname} className="km-page">
+                <Outlet />
+              </div>
+            </Suspense>
           </div>
 
         </main>

@@ -3,7 +3,7 @@
 KrishiMitra is an AI-powered plantation intelligence, risk management and farmer services platform for Kerala (rubber, pepper, cardamom, coffee, tea, nutmeg, coconut). It is a React PWA backed by a FastAPI service and a Supabase database. Every trained model runs through ONNX Runtime.
 
 **Modules**
-1. Plantation Intelligence: crop advisory from a rule base, farm-specific advisories, government scheme recommender.
+1. Plantation Intelligence: crop advisory from a rule base, farm-specific advisories, government scheme recommender (27 verified Central, Kerala and commodity board schemes; search understands vague, misspelt and Malayalam words).
 2. Weather and Risk: 7-day forecast with a rain LSTM, flood risk with a Random Forest, automatic alerts.
 3. Smart Monitoring: wildlife detection with YOLOv8 at the edge, leaf disease detection with a CNN and an officer review queue.
 4. Farmer Services: forum with semantic search (Sentence-BERT), equipment rental with fair booking allocation, agriculture news.
@@ -14,7 +14,8 @@ backend/    FastAPI app (app/routers, app/services, app/data), models/, tests/
 frontend/   React + Vite + Tailwind PWA (src/pages, src/components, src/api)
 edge/       wildlife detector that runs next to a camera
 ml/         training scripts, results, dataset notes (not deployed)
-supabase/   migrations/ (001..014) and seed/
+supabase/   migrations/ (001..015) and seed/
+docs/research/govt_schemes/  scheme data with sources and verification notes
 docs/plan/  build plan and reference code
 PROGRESS.md build tracker; CLAUDE.md working rules
 ```
@@ -23,7 +24,9 @@ PROGRESS.md build tracker; CLAUDE.md working rules
 Python 3.11 or newer (3.12 recommended), Node.js 22 (or 20), Git, and a Supabase project (free tier is enough).
 
 ## First-time setup
-**Database.** In the Supabase SQL editor run `supabase/migrations/001_...sql` to `014_...sql` in order, then the files in `supabase/seed/`.
+**Database.** In the Supabase SQL editor run `supabase/migrations/001_...sql` to `015_...sql` in order, then the seeds `supabase/seed/seed_disease_catalog.sql` and `supabase/seed/seed_govt_schemes.sql`. (`seed_demo_schemes.sql` holds the old [DEMO] placeholders; `seed_govt_schemes.sql` removes them, so it is not needed.)
+
+**Scheme data.** The schemes live in `docs/research/govt_schemes/schemes.json` (each with its sources and a verification status). After editing that file, rebuild the seed with `python supabase/seed/build_govt_schemes_seed.py` (from the repo root) and run the new `seed_govt_schemes.sql` again; it replaces the earlier rows by name. Officers can also edit schemes in the app (Manage schemes page).
 
 **Backend** (PowerShell, in `backend\`):
 ```powershell
@@ -47,6 +50,8 @@ Optional demo accounts: `python scripts/seed_demo.py` in `backend\` (farmer, off
 | backend | `backend\` | `.\.venv\Scripts\Activate.ps1` then `uvicorn app.main:app --reload --port 8000` | http://localhost:8000 (API docs at `/docs`) |
 | frontend | `frontend\` | `npm run dev` | http://localhost:5173 |
 | edge detector (wildlife only) | `edge\` | activate its venv, then `python detector.py` | none |
+
+Open http://localhost:5173. Keep these ports: the backend only accepts the frontend from port 5173 (`CORS_ORIGINS`) and the frontend calls the API on 8000 (`VITE_API_BASE_URL`). If either port is taken, close the other program first, otherwise the site shows "Cannot reach the server".
 
 Set `ENABLE_SCHEDULER=true` in `backend\.env` to run the periodic jobs from the laptop backend.
 

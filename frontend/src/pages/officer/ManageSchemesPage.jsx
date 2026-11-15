@@ -4,18 +4,29 @@ import { createScheme, deactivateScheme, listSchemes, updateScheme } from "../..
 import { EmptyState, ErrorState, LoadingState } from "../../components/common/StateViews";
 
 const INPUT = "w-full rounded-lg border border-gray-300 px-3 py-2 text-sm";
-const EMPTY = { name: "", description: "", department: "", category: "", benefit: "", eligibility: "", crops: "", districts: "", application_url: "", source_url: "" };
+const EMPTY = {
+  name: "", level: "", description: "", purpose: "", department: "", category: "", benefit: "", eligibility: "",
+  how_to_apply: "", crops: "", districts: "", documents: "", keywords: "", application_url: "", source_url: "",
+};
 const toList = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
+const toLines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
+const TEXT_FIELDS = ["level", "description", "purpose", "department", "category", "benefit", "eligibility", "application_url", "source_url"];
+const fromScheme = (scheme) => ({
+  ...EMPTY,
+  ...Object.fromEntries(Object.entries(scheme).map(([k, v]) => [k, Array.isArray(v) ? v.join(k === "how_to_apply" ? "\n" : ", ") : v ?? ""])),
+});
 
 function SchemeForm({ scheme, onSaved, onCancel }) {
-  const [form, setForm] = useState(() => scheme ? {
-    ...EMPTY, ...Object.fromEntries(Object.entries(scheme).map(([k, v]) => [k, Array.isArray(v) ? v.join(", ") : v ?? ""])),
-  } : EMPTY);
+  const [form, setForm] = useState(() => scheme ? fromScheme(scheme) : EMPTY);
   const set = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const save = useMutation({
     mutationFn: () => {
-      const body = { ...form, crops: toList(form.crops), districts: toList(form.districts) };
-      for (const k of ["description", "department", "category", "benefit", "eligibility", "application_url", "source_url"]) body[k] = body[k] || null;
+      const body = {
+        name: form.name, is_active: form.is_active ?? true,
+        crops: toList(form.crops), districts: toList(form.districts), documents: toList(form.documents),
+        keywords: toList(form.keywords), how_to_apply: toLines(form.how_to_apply),
+      };
+      for (const k of TEXT_FIELDS) body[k] = form[k] || null;
       return scheme ? updateScheme(scheme.id, body) : createScheme(body);
     },
     onSuccess: onSaved,
@@ -24,13 +35,21 @@ function SchemeForm({ scheme, onSaved, onCancel }) {
     <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
       <h2 className="font-semibold text-gray-800">{scheme ? "Edit scheme" : "Add scheme"}</h2>
       <input name="name" value={form.name} onChange={set} required minLength={3} placeholder="Scheme name" className={INPUT} />
-      <textarea name="description" value={form.description} onChange={set} rows={2} placeholder="Description" className={INPUT} />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <textarea name="description" value={form.description} onChange={set} rows={2} placeholder="Description (what it is)" className={INPUT} />
+      <textarea name="purpose" value={form.purpose} onChange={set} rows={2} placeholder="Why farmers use it" className={INPUT} />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <select name="level" value={form.level} onChange={set} className={INPUT}>
+          <option value="">Level</option>
+          <option>Central</option><option>Kerala</option><option>Commodity Board</option>
+        </select>
         <input name="department" value={form.department} onChange={set} placeholder="Department" className={INPUT} />
         <input name="category" value={form.category} onChange={set} placeholder="Category" className={INPUT} />
       </div>
       <textarea name="benefit" value={form.benefit} onChange={set} rows={2} placeholder="Benefit" className={INPUT} />
       <textarea name="eligibility" value={form.eligibility} onChange={set} rows={2} placeholder="Eligibility" className={INPUT} />
+      <textarea name="how_to_apply" value={form.how_to_apply} onChange={set} rows={4} placeholder="How to apply: one step per line" className={INPUT} />
+      <input name="documents" value={form.documents} onChange={set} placeholder="Documents, comma separated" className={INPUT} />
+      <input name="keywords" value={form.keywords} onChange={set} placeholder="Search words farmers may type, comma separated (e.g. loan, vaypa)" className={INPUT} />
       <input name="crops" value={form.crops} onChange={set} placeholder="Crops, comma separated (empty = all)" className={INPUT} />
       <input name="districts" value={form.districts} onChange={set} placeholder="Districts, comma separated (empty = all)" className={INPUT} />
       <input name="application_url" value={form.application_url} onChange={set} placeholder="Application URL" className={INPUT} />

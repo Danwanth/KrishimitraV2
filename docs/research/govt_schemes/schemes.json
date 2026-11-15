@@ -1,0 +1,1235 @@
+{
+  "_about": "Researched list of Central and Kerala farm schemes for the KrishiMitra government_schemes table. Fields name..source_url match migration 004. Extra fields (level, purpose, how_to_apply, keywords, verify_note) are proposals for the card UI and vague search and are NOT in the DB yet. crops: [] means all crops. Amounts were checked on 2026-11-15. 'verification' is confirmed (official page or Lok Sabha/PIB), partly confirmed, or unconfirmed; verified_from lists what was read. verify_note says what is still open.",
+  "researched_on": "2026-11-15",
+  "schemes": [
+    {
+      "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare, Govt of India",
+      "category": "Income support",
+      "description": "Direct cash support paid into the bank accounts of landholding farmer families.",
+      "purpose": "Gives small and marginal farmers a fixed yearly income to buy seeds, fertiliser and other inputs and to cover household needs.",
+      "benefit": "Rs 6,000 per year, paid as three instalments of Rs 2,000 directly to the bank account (DBT).",
+      "eligibility": "Farmer families that own cultivable land in their name. Excluded: institutional landholders, income-tax payers, holders of constitutional posts, serving or retired government employees (except Group D / MTS), pensioners with Rs 10,000+ monthly pension, and registered professionals such as doctors, engineers, lawyers and CAs. Only one person per family can claim.",
+      "how_to_apply": [
+        "Register on pmkisan.gov.in under Farmers Corner > New Farmer Registration, or through a CSC / Akshaya centre, or at your Krishi Bhavan.",
+        "Link Aadhaar to your bank account and complete e-KYC (Aadhaar OTP on the portal, biometric at a CSC, or face authentication in the PM-KISAN app).",
+        "Make sure your land records are verified (land seeding) by the Agriculture Department.",
+        "Check payment status with Know Your Status on the portal. Helpline 155261."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Bank passbook",
+        "Land tax receipt / land records",
+        "Mobile number linked to Aadhaar"
+      ],
+      "application_url": "https://pmkisan.gov.in",
+      "source_url": "https://pmkisan.gov.in",
+      "keywords": [
+        "money",
+        "cash",
+        "income",
+        "6000",
+        "yearly payment",
+        "instalment",
+        "kisan samman",
+        "panam",
+        "dhana sahayam",
+        "free money"
+      ],
+      "verify_note": "Exclusion list paraphrased from secondary sources; pmkisan.gov.in could not be read automatically.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://pmkisan.gov.in (benefit)",
+        "multiple secondary sources (exclusions)"
+      ]
+    },
+    {
+      "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY) and Restructured Weather Based Crop Insurance (RWBCIS)",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare, Govt of India (implemented by Kerala Agriculture Department)",
+      "category": "Insurance",
+      "description": "Central crop insurance against yield loss and bad weather. In Kerala, plantation crops such as rubber, coconut, pepper, cardamom, nutmeg and tea are covered mainly under the weather based scheme (RWBCIS).",
+      "purpose": "Protects the farmer's income when crops are lost to drought, flood, heavy rain, pests or other natural causes. From 2025 wild animal attack can also be notified as a covered risk.",
+      "benefit": "Claim paid as per assessed loss or weather trigger. Farmer pays at most 2% of sum insured for Kharif food crops, 1.5% for Rabi and 5% for annual commercial / horticulture crops; the rest of the premium is paid by Centre and State.",
+      "eligibility": "All farmers, including tenant farmers and sharecroppers, growing notified crops in notified areas, with a valid land ownership certificate or land tenure agreement. Must apply within the prescribed time (usually within 2 weeks of the start of the sowing season) and must not have received compensation for the same loss from another source.",
+      "how_to_apply": [
+        "Check the Kerala notification for your crop, area and last date (Krishi Bhavan or pmfby.gov.in).",
+        "Enrol through pmfby.gov.in Farmer Corner, your bank branch, a CSC / Akshaya centre or the insurance company office.",
+        "Pay your premium share and keep the policy receipt.",
+        "If the crop is damaged, inform the insurer, bank or Krishi Bhavan within 72 hours (Crop Insurance app or helpline 14447)."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Bank passbook",
+        "Land tax receipt / lease agreement",
+        "Sowing / crop declaration"
+      ],
+      "application_url": "https://pmfby.gov.in",
+      "source_url": "https://www.myscheme.gov.in/schemes/pmfby",
+      "keywords": [
+        "insurance",
+        "crop loss",
+        "rain damage",
+        "flood",
+        "drought",
+        "weather",
+        "bima",
+        "inshurance",
+        "nashtam",
+        "mazha",
+        "vellappokkam",
+        "claim"
+      ],
+      "verify_note": "Season-wise notified crops and last dates come from the Kerala notification each season.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/pmfby"
+      ]
+    },
+    {
+      "name": "Kisan Credit Card (KCC) with Interest Subvention",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare / RBI / NABARD (through banks)",
+      "category": "Credit / Loan",
+      "description": "A bank credit line for crop cultivation, plantation upkeep, allied activities and household needs, at a concessional interest rate.",
+      "purpose": "Lets farmers borrow cheaply for inputs, labour and upkeep instead of going to moneylenders.",
+      "benefit": "Short-term loans at 7% interest, effectively 4% with the 3% prompt repayment incentive. Budget 2025-26 raised the loan limit under the interest subvention scheme from Rs 3 lakh to Rs 5 lakh. Collateral-free up to Rs 2 lakh (from 1 Jan 2025).",
+      "eligibility": "Owner cultivators, tenant farmers, oral lessees, sharecroppers and self-help / joint liability groups of farmers.",
+      "how_to_apply": [
+        "Visit any commercial, cooperative or regional rural bank branch (or apply through the bank's website / app).",
+        "Fill the KCC application form (also downloadable from pmkisan.gov.in for PM-KISAN beneficiaries).",
+        "Submit land and identity documents; the bank fixes the limit based on crop and area.",
+        "Repay on time each year to get the extra 3% interest relief."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "PAN (if required by bank)",
+        "Land tax receipt / land records",
+        "Passport photo",
+        "Crop details"
+      ],
+      "application_url": "https://www.myscheme.gov.in/schemes/kcc",
+      "source_url": "https://www.myscheme.gov.in/schemes/kcc",
+      "keywords": [
+        "loan",
+        "credit",
+        "bank loan",
+        "low interest",
+        "borrow",
+        "money for farming",
+        "vaypa",
+        "kadam",
+        "kcc",
+        "kisan card"
+      ],
+      "verify_note": "myScheme page does not state interest figures; 7%/4%, Rs 5 lakh and Rs 2 lakh collateral-free come from PIB/RBI-cited news.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/kcc",
+        "PIB / RBI circular via news (rates and limits)"
+      ]
+    },
+    {
+      "name": "PM Kisan Maandhan Yojana (PM-KMY) - Farmer Pension",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare, Govt of India",
+      "category": "Pension",
+      "description": "Voluntary, contributory old-age pension for small and marginal farmers.",
+      "purpose": "Gives farmers a fixed monthly income after age 60.",
+      "benefit": "Rs 3,000 per month pension after 60. Spouse gets 50% as family pension if the subscriber dies. Government matches the farmer's contribution.",
+      "eligibility": "Small and marginal farmers aged 18-40 with up to 2 hectares of cultivable land. Not for those covered by NPS, ESIC, EPFO or other statutory pension.",
+      "how_to_apply": [
+        "Go to a CSC / Akshaya centre with Aadhaar and bank passbook, or self-enrol on maandhan.in.",
+        "Pay the first monthly contribution (Rs 55 at age 18 up to Rs 200 at age 40).",
+        "Allow auto-debit from your bank account (or from PM-KISAN instalments) for later contributions.",
+        "Keep the Kisan Pension Account Number card."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Bank passbook / IFSC",
+        "Land records"
+      ],
+      "application_url": "https://maandhan.in",
+      "source_url": "https://maandhan.in",
+      "keywords": [
+        "pension",
+        "old age",
+        "retirement",
+        "monthly money",
+        "3000",
+        "after 60",
+        "vardhakya",
+        "pension padhathi"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://maandhan.in",
+        "vikaspedia.in"
+      ]
+    },
+    {
+      "name": "PMKSY - Per Drop More Crop (Micro Irrigation)",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare (Kerala Agriculture Department / Horticulture Mission)",
+      "category": "Irrigation",
+      "description": "Subsidy for drip and sprinkler irrigation systems and related water-saving works.",
+      "purpose": "Helps farmers water plantations in the dry months while using less water and labour.",
+      "benefit": "55% of the cost for small and marginal farmers and 45% for other farmers for drip and sprinkler systems, up to 5 hectares per beneficiary. States may add a top-up subsidy. Same land can get assistance again after 7 years.",
+      "eligibility": "Farmers with own or leased land and a water source. Assistance limited to 5 ha per beneficiary; repeat assistance on the same land only after 7 years.",
+      "how_to_apply": [
+        "Contact your Krishi Bhavan or apply through the Kerala Agriculture Department portal (AIMS) when the component is open.",
+        "Get a quotation and design from an empanelled micro-irrigation supplier.",
+        "Install after approval; officers verify the system on the field.",
+        "Subsidy is credited to your bank account after verification."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook",
+        "Supplier quotation",
+        "Water source proof"
+      ],
+      "application_url": "https://www.aims.kerala.gov.in",
+      "source_url": "https://pmksy.gov.in",
+      "keywords": [
+        "water",
+        "irrigation",
+        "drip",
+        "sprinkler",
+        "summer",
+        "dry",
+        "vellam",
+        "nana",
+        "pump",
+        "watering"
+      ],
+      "verify_note": "Kerala state top-up amount, if any, not found.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=159757",
+        "PIB PMKSY factsheet 2022"
+      ]
+    },
+    {
+      "name": "Sub-Mission on Agricultural Mechanisation (SMAM)",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare (Kerala Agriculture Department)",
+      "category": "Machinery",
+      "description": "Subsidy to buy farm machines such as power tillers, brush cutters, sprayers, coconut climbers and small tractors.",
+      "purpose": "Reduces labour shortage and cost by helping farmers own or share machines.",
+      "benefit": "Subsidy of 40-50% of machine cost under SMAM norms (50% for small/marginal, women and SC/ST farmers, 40% for others), subject to per-machine ceilings. myScheme describes the range as 50-80% for some categories. Custom Hiring Centres are also supported.",
+      "eligibility": "Any farmer with land records; small / marginal / SC / ST / women get the higher rate.",
+      "how_to_apply": [
+        "Register on agrimachinery.nic.in (DBT portal) with Aadhaar and land details.",
+        "Apply when the Kerala window opens (the 2026-27 window opened on 1 July 2026 per keralaagriculture.gov.in).",
+        "Buy from an approved dealer after the permit is issued and upload the invoice.",
+        "Subsidy is paid to your bank account after verification."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook",
+        "Caste certificate (if SC/ST)",
+        "Dealer quotation"
+      ],
+      "application_url": "https://agrimachinery.nic.in",
+      "source_url": "https://www.myscheme.gov.in/schemes/smam",
+      "keywords": [
+        "machine",
+        "tractor",
+        "tiller",
+        "sprayer",
+        "brush cutter",
+        "coconut climber",
+        "equipment",
+        "yantram",
+        "labour shortage"
+      ],
+      "verify_note": "Kerala per-machine ceilings not published online.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/smam",
+        "SMAM 2024 guidelines via state agriculture sites"
+      ]
+    },
+    {
+      "name": "Paramparagat Krishi Vikas Yojana (PKVY) - Organic Farming",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare (Kerala Agriculture Department)",
+      "category": "Organic farming",
+      "description": "Cluster-based support for farmers who convert to organic farming, including inputs, certification and marketing.",
+      "purpose": "Helps farmers shift to organic cultivation and get better prices with PGS organic certification.",
+      "benefit": "Rs 31,500 per hectare over 3 years, of which about Rs 15,000 per hectare goes directly to the farmer (DBT) for organic inputs; the rest covers certification, training and marketing.",
+      "eligibility": "All farmers and institutions can apply; maximum land holding 2 hectares per farmer. Farmers join a registered organic cluster.",
+      "how_to_apply": [
+        "Contact your Krishi Bhavan to join or form an organic cluster.",
+        "Register the group for PGS-India certification (pgsindia-ncof.gov.in).",
+        "Follow organic practices for the 3-year conversion period; payments are released year-wise."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook"
+      ],
+      "application_url": "https://pgsindia-ncof.gov.in",
+      "source_url": "https://www.myscheme.gov.in/schemes/pkvy",
+      "keywords": [
+        "organic",
+        "no chemicals",
+        "natural farming",
+        "jaiva krishi",
+        "certification",
+        "manure",
+        "bio fertiliser"
+      ],
+      "verify_note": "myScheme confirms 2 ha cap but not the Rs 31,500 amount; split between DBT and other components differs between sources.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/pkvy",
+        "PIB/Lok Sabha via secondary sources (Rs 31,500)"
+      ]
+    },
+    {
+      "name": "Agriculture Infrastructure Fund (AIF)",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare, Govt of India",
+      "category": "Credit / Loan",
+      "description": "Low-interest bank loans for post-harvest and farm infrastructure such as drying yards, warehouses, processing units, cold storage and grading units.",
+      "purpose": "Helps farmers and groups build storage and processing so they can sell at better prices.",
+      "benefit": "3% per year interest subvention on loans up to Rs 2 crore for up to 7 years, plus credit guarantee cover with the fee paid by the government.",
+      "eligibility": "Farmers, FPOs, PACS, cooperatives, SHGs, agri-entrepreneurs and start-ups.",
+      "how_to_apply": [
+        "Prepare a project report for the infrastructure (e.g. pepper dryer, rubber smoke house, coconut drying unit).",
+        "Apply on agriinfra.dac.gov.in and choose a lending bank.",
+        "The bank checks viability and sanctions the loan; subvention is credited through the bank."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "PAN",
+        "Project report",
+        "Land documents",
+        "Bank statements"
+      ],
+      "application_url": "https://agriinfra.dac.gov.in",
+      "source_url": "https://myscheme.gov.in/schemes/aif",
+      "keywords": [
+        "warehouse",
+        "storage",
+        "dryer",
+        "processing unit",
+        "godown",
+        "cold storage",
+        "big loan",
+        "infrastructure",
+        "smoke house"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/aif",
+        "bank scheme pages (IOB, HDFC, Indian Bank)"
+      ]
+    },
+    {
+      "name": "PM Formalisation of Micro Food Processing Enterprises (PMFME)",
+      "level": "Central",
+      "department": "Ministry of Food Processing Industries (Kerala Industries Department)",
+      "category": "Value addition",
+      "description": "Credit-linked subsidy for small food processing units, with One District One Product focus (e.g. spices in Idukki).",
+      "purpose": "Helps farmers and small entrepreneurs process their produce (spice powders, coconut oil, coffee, etc.) instead of selling raw.",
+      "benefit": "35% capital subsidy on eligible project cost, up to Rs 10 lakh per individual unit, released against a bank loan. Beneficiary puts in at least 10%.",
+      "eligibility": "Individuals, FPOs, SHGs and cooperatives running or starting micro food processing units.",
+      "how_to_apply": [
+        "Apply on pmfme.mofpi.gov.in (District Resource Persons help prepare the project report).",
+        "The application is forwarded to a bank for loan sanction.",
+        "After the loan is sanctioned, the subsidy is adjusted against the loan."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "PAN",
+        "Project report",
+        "Bank statements",
+        "Udyam registration (if any)"
+      ],
+      "application_url": "https://pmfme.mofpi.gov.in",
+      "source_url": "https://pmfme.mofpi.gov.in",
+      "keywords": [
+        "processing",
+        "spice powder",
+        "coconut oil",
+        "value addition",
+        "small business",
+        "factory",
+        "brand",
+        "sell products"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://pmfme.mofpi.gov.in",
+        "PIB 2025"
+      ]
+    },
+    {
+      "name": "PM-KUSUM (Solar Pumps for Farmers)",
+      "level": "Central",
+      "department": "Ministry of New & Renewable Energy (implemented in Kerala by ANERT)",
+      "category": "Energy / Irrigation",
+      "description": "Subsidy for standalone solar pumps (Component B) and solarisation of grid-connected farm pumps (Component C).",
+      "purpose": "Cuts electricity and diesel cost for irrigation and lets farmers earn by selling surplus solar power.",
+      "benefit": "Government subsidy of 60% of the cost (30% Centre + 30% State) and a bank loan for 30%, so the farmer pays only about 10% upfront for solar pumps / pump solarisation.",
+      "eligibility": "Individual farmers, groups, FPOs and cooperatives with an irrigation pump / water source.",
+      "how_to_apply": [
+        "Register on the ANERT PM-KUSUM portal when applications open (or contact the ANERT district office).",
+        "Choose an empanelled vendor; pay your share.",
+        "Use the system unchanged for at least 5 years as per ANERT conditions."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "KSEB consumer number (Component C)",
+        "Bank passbook"
+      ],
+      "application_url": "https://anert.gov.in/node/497",
+      "source_url": "https://pmkusum.mnre.gov.in",
+      "keywords": [
+        "solar",
+        "pump",
+        "electricity bill",
+        "current bill",
+        "motor",
+        "power",
+        "energy",
+        "suryan"
+      ],
+      "verify_note": "ANERT's older Component C page shows a 40% farmer share; current Kerala terms should be confirmed with ANERT before showing amounts.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/pm-kusum",
+        "https://anert.gov.in/node/497"
+      ]
+    },
+    {
+      "name": "Soil Health Card Scheme",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare (Kerala Agriculture Department)",
+      "category": "Advisory",
+      "description": "Free soil testing with a card that shows nutrient status and fertiliser recommendations.",
+      "purpose": "Tells the farmer exactly which fertiliser and how much to use, saving money and improving yield.",
+      "benefit": "Free soil test and Soil Health Card with crop-wise nutrient advice.",
+      "eligibility": "All farmers.",
+      "how_to_apply": [
+        "Contact your Krishi Bhavan; soil samples are collected from your plot (or give a sample yourself).",
+        "Track and download the card on soilhealth.dac.gov.in."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land survey number"
+      ],
+      "application_url": "https://soilhealth.dac.gov.in",
+      "source_url": "https://soilhealth.dac.gov.in",
+      "keywords": [
+        "soil test",
+        "fertiliser",
+        "manure advice",
+        "low yield",
+        "mannu",
+        "valam",
+        "nutrient"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://soilhealth.dac.gov.in"
+      ]
+    },
+    {
+      "name": "e-NAM (National Agriculture Market)",
+      "level": "Central",
+      "department": "Ministry of Agriculture & Farmers Welfare / SFAC",
+      "category": "Marketing",
+      "description": "Online trading platform linking regulated markets so farmers can sell produce to buyers across India.",
+      "purpose": "Helps farmers get better, transparent prices and online payment for their produce.",
+      "benefit": "Online price discovery, wider buyers and payment directly to bank account. Free registration.",
+      "eligibility": "Farmers and FPOs selling through an e-NAM linked market.",
+      "how_to_apply": [
+        "Register on enam.gov.in or the e-NAM mobile app with Aadhaar and bank details.",
+        "Bring produce to the linked market; it is graded and listed for online bidding."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Bank passbook",
+        "Mobile number"
+      ],
+      "application_url": "https://enam.gov.in",
+      "source_url": "https://enam.gov.in",
+      "keywords": [
+        "sell",
+        "price",
+        "market",
+        "buyer",
+        "low price",
+        "vila",
+        "chantha",
+        "online sale"
+      ],
+      "verify_note": "Few Kerala markets are on e-NAM; check availability.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://enam.gov.in"
+      ]
+    },
+    {
+      "name": "Mission for Integrated Development of Horticulture (MIDH) - Kerala State Horticulture Mission",
+      "level": "Central",
+      "department": "Kerala State Horticulture Mission (Centre-State scheme)",
+      "category": "Area expansion / Rejuvenation",
+      "description": "Support for new planting and rejuvenation of spices and other horticulture crops, planting material, protected cultivation and post-harvest units.",
+      "purpose": "Helps farmers replace old, low-yield pepper and nutmeg gardens and expand spice area with improved varieties.",
+      "benefit": "Assistance as a share of cost norms for new planting and rejuvenation of spices (pepper, nutmeg) and other horticulture crops, as per the Kerala State Horticulture Mission annual plan.",
+      "eligibility": "Farmers with own land growing notified horticulture crops; area limits per beneficiary.",
+      "how_to_apply": [
+        "Contact Krishi Bhavan or the District Horticulture Mission office when the annual plan components open.",
+        "Submit application with land documents; field verification is done.",
+        "Assistance is released in instalments after planting / work is verified."
+      ],
+      "crops": [
+        "Black Pepper",
+        "Nutmeg",
+        "Cardamom",
+        "Coconut"
+      ],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook"
+      ],
+      "application_url": "https://www.aims.kerala.gov.in",
+      "source_url": "https://midh.gov.in",
+      "keywords": [
+        "replant pepper",
+        "old vines",
+        "new planting",
+        "saplings",
+        "nutmeg",
+        "spices",
+        "horticulture",
+        "kurumulaku",
+        "jathikka",
+        "low yield"
+      ],
+      "verify_note": "No current Kerala SHM per-hectare norms found online; do not show amounts. Older NHM norm was 50% up to Rs 15,000/ha for pepper rejuvenation, max 2 ha.",
+      "verification": "unconfirmed",
+      "verified_from": [
+        "https://midh.gov.in",
+        "Lok Sabha reply (older NHM pepper norm)"
+      ]
+    },
+    {
+      "name": "Kerala State Crop Insurance Scheme",
+      "level": "Kerala",
+      "department": "Department of Agriculture Development & Farmers' Welfare, Kerala",
+      "category": "Insurance",
+      "description": "Restructured State Crop Insurance Scheme of Kerala for 27 crops, including rubber, coconut, pepper, cardamom, coffee, tea and nutmeg. Covers total crop loss from natural calamities and wild animal attack.",
+      "purpose": "Pays per-tree / per-area compensation when crops are destroyed by flood, landslide, drought, wind, lightning, fire or wild animals.",
+      "benefit": "Very low premium, fixed compensation for total loss. Rubber (tapped, 7+ yrs): Rs 3/tree/year (Rs 7.50 for 3 years) for Rs 1,000/tree; young rubber: Rs 1.50/tree for 3 years for Rs 200-600/tree. Coconut (bearing, 7+ yrs): Rs 2/palm/year (Rs 5 for 3 years) for Rs 2,000/palm. Pepper (bearing): Rs 1.50 per standard/year (Rs 3 for 3 years) for Rs 200 per standard. Cardamom (bearing): Rs 600 per 0.4 ha/year (Rs 1,500 for 3 years) for Rs 24,000 per 0.4 ha. Coffee (bearing): Rs 1.50/plant/year (Rs 3 for 3 years) for Rs 350/plant. Tea: Rs 1,500/ha/year (Rs 3,750 for 3 years) for Rs 70,000/ha. Nutmeg (bearing): Rs 3/tree/year (Rs 7.50 for 3 years) for Rs 3,000/tree.",
+      "eligibility": "Owner or lease cultivators. Minimum units: 25 rubber trees, 10 coconut palms, pepper on 15 standards, 0.4 ha cardamom, 10 coffee plants, 1 ha tea, 5 nutmeg trees. Only total loss is compensated; old or low-productivity trees cannot be registered.",
+      "how_to_apply": [
+        "Register on the AIMS portal (aims.kerala.gov.in) or through Krishi Bhavan / Akshaya.",
+        "Enrol your crop under State Crop Insurance and pay the premium (1 year or 3 years together).",
+        "If the crop is destroyed, report to Krishi Bhavan and file the claim on AIMS within 15 days with photos."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook",
+        "Photos of damage (for claim)"
+      ],
+      "application_url": "https://www.aims.kerala.gov.in",
+      "source_url": "https://www.aims.kerala.gov.in",
+      "keywords": [
+        "insurance",
+        "tree died",
+        "flood",
+        "landslide",
+        "wind",
+        "elephant",
+        "wild boar",
+        "nashtam",
+        "inshurance",
+        "crop loss",
+        "compensation"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://keralaagriculture.gov.in/en/crop-insurance-schemes/",
+        "GO(MS) 37/2017/Agri"
+      ]
+    },
+    {
+      "name": "Natural Calamity Crop Loss Relief (Kerala)",
+      "level": "Kerala",
+      "department": "Department of Agriculture Development & Farmers' Welfare, Kerala",
+      "category": "Compensation",
+      "description": "Relief payment for crops damaged by natural calamities, for farmers whether or not they are insured.",
+      "purpose": "Gives quick money to recover after rain, flood, drought or landslide damage.",
+      "benefit": "Fixed relief per plant or area (State + SDRF share): rubber Rs 300 per tapped tree / Rs 200 untapped; coconut Rs 700 per bearing palm / Rs 350 non-bearing (up to 3 yrs); pepper Rs 150 per bearing vine; nutmeg Rs 800 bearing / Rs 300 non-bearing; coffee Rs 200 per plant; cardamom Rs 90 per cent; tea Rs 90 per cent.",
+      "eligibility": "Farmers registered on AIMS whose crops were damaged by a natural calamity.",
+      "how_to_apply": [
+        "Inform your Krishi Bhavan as soon as damage happens.",
+        "Take photos of the damaged plot.",
+        "Apply on aims.kerala.gov.in within 10 days (uninsured) or 15 days (insured under State Crop Insurance). Akshaya centres can help.",
+        "Officers inspect and the amount is credited to your bank account."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Ration card",
+        "Bank passbook",
+        "Land tax receipt",
+        "Photos of damage"
+      ],
+      "application_url": "https://www.aims.kerala.gov.in",
+      "source_url": "https://www.aims.kerala.gov.in",
+      "keywords": [
+        "rain damage",
+        "flood",
+        "landslide",
+        "drought",
+        "storm",
+        "relief",
+        "nashtapariharam",
+        "mazha",
+        "urul pottal",
+        "calamity"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://keralaagriculture.gov.in/en/natural-calamity/",
+        "GO MS 6/2023/DMD, GO(Rt) 304/2025/DMD"
+      ]
+    },
+    {
+      "name": "Compensation for Crop Damage by Wild Animals (Kerala Forest Department)",
+      "level": "Kerala",
+      "department": "Kerala Forest & Wildlife Department",
+      "category": "Compensation",
+      "description": "Compensation for crops destroyed by elephant, wild boar, monkey, gaur and other wild animals.",
+      "purpose": "Pays farmers back for crop losses from human-wildlife conflict, common in Wayanad, Idukki, Palakkad, Kannur and Malappuram.",
+      "benefit": "From October 2026 the Forest Department pays 100% of the assessed crop loss, doubled from the 2015 rates, with no maximum limit and no limit on number of applications. Coconut and cocoa are newly covered (e.g. Rs 15 per coconut, Rs 30 per kg of cocoa lost).",
+      "eligibility": "Farmers whose crops were damaged by wild animals, with proof of land ownership / possession.",
+      "how_to_apply": [
+        "Report the damage to the nearest Forest Range / Section office within 72 hours to two weeks.",
+        "Submit the application in the prescribed format with land documents and photos within six months of the incident (Akshaya centres can help).",
+        "Forest officials inspect and assess the loss; the amount is credited to your bank account.",
+        "If the crop is insured under State Crop Insurance or PMFBY, also report to Krishi Bhavan within 72 hours."
+      ],
+      "crops": [],
+      "districts": [
+        "Wayanad",
+        "Idukki",
+        "Palakkad",
+        "Kannur",
+        "Malappuram",
+        "Kozhikode",
+        "Pathanamthitta",
+        "Kollam",
+        "Thiruvananthapuram",
+        "Thrissur",
+        "Ernakulam",
+        "Kottayam",
+        "Kasaragod"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt / possession certificate",
+        "Bank passbook",
+        "Photos of damage"
+      ],
+      "application_url": "https://forest.kerala.gov.in",
+      "source_url": "https://www.onmanorama.com/news/kerala/2026/10/23/wildlife-attacks-kerala-doubles-crop-loss-compensation-removes-cap-on-claims.html",
+      "keywords": [
+        "elephant",
+        "wild boar",
+        "pig",
+        "monkey",
+        "animal attack",
+        "wildlife",
+        "aana",
+        "kaattupanni",
+        "kurangu",
+        "kaattana",
+        "destroyed crop"
+      ],
+      "verify_note": "forest.kerala.gov.in was down (HTTP 503) during checking, so the online application path is not confirmed.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://www.onmanorama.com/news/kerala/2026/10/23/wildlife-attacks-kerala-doubles-crop-loss-compensation-removes-cap-on-claims.html"
+      ]
+    },
+    {
+      "name": "KERA Project - Plantation Replanting Assistance (Rubber, Cardamom, Coffee)",
+      "level": "Kerala",
+      "department": "Kerala Agriculture Department (World Bank-aided KERA project, with Rubber Board and Spices Board)",
+      "category": "Replanting subsidy",
+      "description": "Kerala Climate Resilient Agri-Value Chain (KERA) project support for replanting old, low-yield plantations with climate-resilient practices (runs till 2029).",
+      "purpose": "Helps small plantation farmers replace old rubber, cardamom and coffee with better planting material.",
+      "benefit": "Rubber: Rs 75,000 per hectare. Cardamom: Rs 1 lakh per hectare (Rs 50,000 in year 1 and year 2). Coffee: up to Rs 1.10 lakh per hectare (Rs 77,000 + Rs 33,000, as reported in May 2026). Maximum 2 hectares per farmer.",
+      "eligibility": "Small growers in Kerala; for cardamom, holdings between 25 cents and 8 ha, aid for up to 2 ha.",
+      "how_to_apply": [
+        "Contact your Krishi Bhavan (rubber and coffee) or Spices Board office (cardamom) to check if your area is covered.",
+        "Submit land and bank documents and the replanting area details when the call is open.",
+        "Replant as per guidelines; instalments are released after field verification."
+      ],
+      "crops": [
+        "Rubber",
+        "Cardamom",
+        "Coffee"
+      ],
+      "districts": [
+        "Kottayam",
+        "Ernakulam",
+        "Pathanamthitta",
+        "Kannur",
+        "Malappuram",
+        "Thiruvananthapuram",
+        "Idukki",
+        "Wayanad"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook",
+        "Rubber Board / Spices Board registration (if any)"
+      ],
+      "application_url": null,
+      "source_url": "https://indianspices.com/collaborative_project_kera.html",
+      "keywords": [
+        "replanting",
+        "old trees",
+        "cut and replant",
+        "new plants",
+        "rubber replant",
+        "cardamom replant",
+        "coffee replant",
+        "low yield",
+        "climate"
+      ],
+      "verify_note": "No working official application portal (keralaplantation.kerala.gov.in does not resolve; keraplantation.kerala.gov.in is blank). Rubber is for 6 districts; cardamom mainly Idukki; coffee mainly Wayanad. Coffee rate from one report.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://keralaagriculture.gov.in/en/kera/",
+        "https://www.onmanorama.com/news/kerala/2026/01/18/kera0cardamom-farming-kerala-replanting-idukki.html",
+        "Tyre Trends / Kerala Kaumudi 2025-26"
+      ]
+    },
+    {
+      "name": "Kerala Farmers' Welfare Fund (Karshaka Kshemanidhi)",
+      "level": "Kerala",
+      "department": "Kerala Farmers' Welfare Fund Board",
+      "category": "Pension / Welfare",
+      "description": "Statutory welfare fund for farmers providing pension and other benefits to members who contribute monthly.",
+      "purpose": "Gives farmers a pension in old age plus family pension, medical, disability, marriage, maternity and education assistance.",
+      "benefit": "Pension linked to contribution and years of membership, plus welfare benefits. The final pension amount is still under government review in 2026.",
+      "eligibility": "Kerala residents aged 18-55 with agriculture as main livelihood for at least 3 years, holding up to 15 acres, and not members of another welfare fund. Pension after 60 with at least 5 years of contribution.",
+      "how_to_apply": [
+        "Register online on kfwfb.kerala.gov.in (or through Krishi Bhavan / Akshaya).",
+        "Pay the Rs 100 registration fee and minimum Rs 100 monthly contribution (government adds up to Rs 250).",
+        "Your details are verified by the Agriculture Officer; keep contributions up to date."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt / lease proof",
+        "Bank passbook",
+        "Age proof",
+        "Photo"
+      ],
+      "application_url": "https://kfwfb.kerala.gov.in",
+      "source_url": "https://www.onmanorama.com/news/kerala/2026/03/25/ldf-promise-of-farmers-pension-diluted-as-finance-dept-terms-it-undesirable.html",
+      "keywords": [
+        "pension",
+        "welfare",
+        "kshemanidhi",
+        "old age",
+        "medical help",
+        "education help",
+        "marriage help",
+        "karshaka pension"
+      ],
+      "verify_note": "Pension amount not finalised as of Nov 2026 (scheme under review by new government); do not show a fixed pension. Portal kfwfb.kerala.gov.in named in 2021 reports, not opened.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://www.onmanorama.com/news/kerala/2026/03/25/ldf-promise-of-farmers-pension-diluted-as-finance-dept-terms-it-undesirable.html",
+        "inkl / Onmanorama 2021 (kfwfb.kerala.gov.in)"
+      ]
+    },
+    {
+      "name": "Kerala Farmers' Debt Relief Commission",
+      "level": "Kerala",
+      "department": "Kerala State Farmers' Debt Relief Commission",
+      "category": "Debt relief",
+      "description": "Statutory commission that gives partial relief on farm loans taken from cooperative banks by distressed farmers.",
+      "purpose": "Helps small farmers in debt distress get part of their cooperative bank loans written off.",
+      "benefit": "Relief on eligible loan dues up to a ceiling of Rs 2 lakh (raised from Rs 1 lakh in 2019).",
+      "eligibility": "Small farmers and farm labourers with loans from cooperative banks taken before the notified cut-off date (e.g. till 31 Aug 2018 for Wayanad and Idukki).",
+      "how_to_apply": [
+        "Submit a petition to the Debt Relief Commission at its sittings / office (Krishi Bhavan can guide).",
+        "Attach loan documents from the cooperative bank.",
+        "The commission hears the farmer and the bank and decides the relief amount."
+      ],
+      "crops": [],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Loan documents / bank statement",
+        "Land records",
+        "Income certificate"
+      ],
+      "application_url": null,
+      "source_url": "https://www.onmanorama.com/news/kerala/2022/11/10/govt-extends-debt-relief-period-for-farmer-loans.html",
+      "keywords": [
+        "debt",
+        "loan waiver",
+        "cannot repay",
+        "kadam",
+        "loan relief",
+        "bank recovery",
+        "jappthi",
+        "cooperative bank"
+      ],
+      "verify_note": "No official portal and nothing newer than 2022 found. Recommend is_active=false until confirmed.",
+      "verification": "unconfirmed",
+      "verified_from": [
+        "Onmanorama 2019-2022 reports"
+      ],
+      "suggest_is_active": false
+    },
+    {
+      "name": "Kera Gramam (Coconut Village) Programme",
+      "level": "Kerala",
+      "department": "Department of Agriculture Development & Farmers' Welfare, Kerala",
+      "category": "Area development",
+      "description": "Panchayat-level coconut cluster programme for integrated coconut garden management.",
+      "purpose": "Revives coconut farming through cluster support for manuring, pest control, intercropping, irrigation and coconut climbing machines.",
+      "benefit": "Subsidised inputs, pest/disease management, irrigation units and climbing machines for farmers in the selected panchayat.",
+      "eligibility": "Coconut farmers in panchayats selected for Kera Gramam.",
+      "how_to_apply": [
+        "Check with your Krishi Bhavan whether your panchayat is selected.",
+        "Register with the Kera Gramam committee / Krishi Bhavan with land details.",
+        "Benefits are given component-wise as per the year's plan."
+      ],
+      "crops": [
+        "Coconut"
+      ],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook"
+      ],
+      "application_url": "https://www.aims.kerala.gov.in",
+      "source_url": "https://www.onmanorama.com/news/kerala/2025/08/08/kera-gramam-project-aralam-coconut-farming.html",
+      "keywords": [
+        "coconut",
+        "thengu",
+        "kera",
+        "coconut village",
+        "climbing machine",
+        "rhinoceros beetle",
+        "red palm weevil",
+        "coconut disease"
+      ],
+      "verify_note": "Scheme listed on keralaagriculture.gov.in but no current subsidy amounts published.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://keralaagriculture.gov.in (Keragramam listed)",
+        "Onmanorama Aug 2025"
+      ]
+    },
+    {
+      "name": "Rubber Board - Planting / Replanting Subsidy (SIDNRS)",
+      "level": "Commodity Board",
+      "department": "Rubber Board, Ministry of Commerce & Industry",
+      "category": "Replanting subsidy",
+      "description": "Financial assistance for new planting and replanting of rubber under the Sustainable & Inclusive Development of Natural Rubber Sector scheme.",
+      "purpose": "Helps rubber growers replace old, low-yield trees with high-yielding clones.",
+      "benefit": "Rs 40,000 per hectare for rubber newly planted or replanted in 2025 in the traditional region (Kerala). The Rubber Board has said its planting schemes continue in 2026-27 at current rates.",
+      "eligibility": "Rubber growers in the traditional region with holdings up to the notified limit (reported as up to 4 ha, support up to 1 ha).",
+      "how_to_apply": [
+        "Watch for the Rubber Board notification (yearly window; 2025 closed on 31 Oct 2025).",
+        "Apply online through the ServicePlus portal linked from rubberboard.gov.in.",
+        "Rubber Board field officers verify the planting; subsidy is paid to the bank account."
+      ],
+      "crops": [
+        "Rubber"
+      ],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt / possession certificate",
+        "Bank passbook",
+        "Rubber Board registration / RPS membership"
+      ],
+      "application_url": "https://rubberboard.gov.in",
+      "source_url": "https://rubberboard.gov.in",
+      "keywords": [
+        "rubber",
+        "replanting",
+        "rubber subsidy",
+        "old rubber trees",
+        "clone",
+        "rubber board",
+        "tapping"
+      ],
+      "verify_note": "rubberboard.gov.in could not be read; 2026 application window not yet announced in sources. One aggregator quotes Rs 30,000/ha for 2026-27; confirm with the Rubber Board.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "Rubber Board notification 8 Aug 2025 (via TeamLease RegTech)",
+        "Tyre Trends 2026: schemes extended at current rates for 2026-27"
+      ]
+    },
+    {
+      "name": "Spices Board - SPICED Scheme (Cardamom and Spices Development)",
+      "level": "Commodity Board",
+      "department": "Spices Board, Ministry of Commerce & Industry",
+      "category": "Replanting / Irrigation subsidy",
+      "description": "Sustainability in spice sector through Progressive, Innovative and Collaborative Interventions for Export Development (SPICED).",
+      "purpose": "Supports cardamom replanting and rejuvenation, water source development, micro-irrigation, organic farming and good agricultural practices.",
+      "benefit": "Financial assistance for replanting cardamom, quality planting material, water harvesting structures and micro-irrigation, as per Spices Board norms.",
+      "eligibility": "Registered small / large cardamom growers, spice farmers and FPOs.",
+      "how_to_apply": [
+        "Apply online for development programmes through ServicePlus (serviceonline.gov.in/dbt). The 2026-27 window opened on 1 July 2026; last date 25 December 2026.",
+        "Spices Board field officers can help submit the application.",
+        "Assistance is released after field verification of the work."
+      ],
+      "crops": [
+        "Cardamom",
+        "Black Pepper",
+        "Nutmeg"
+      ],
+      "districts": [
+        "Idukki",
+        "Wayanad",
+        "Palakkad",
+        "Pathanamthitta",
+        "Kollam"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook",
+        "Cardamom grower registration (CRC)"
+      ],
+      "application_url": "https://www.indianspices.com",
+      "source_url": "https://www.indianspices.com",
+      "keywords": [
+        "cardamom",
+        "elakka",
+        "elam",
+        "spices",
+        "replant cardamom",
+        "irrigation",
+        "water tank",
+        "spices board"
+      ],
+      "verify_note": "Scheme extended up to 30 Sep 2026 or until the 16th Finance Commission scheme is approved; per-hectare amounts are in a scanned guideline PDF that could not be read.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.indianspices.com/box5_programmes_schemes.html"
+      ]
+    },
+    {
+      "name": "Coffee Board - Integrated Coffee Development Project (Replantation and Water Augmentation)",
+      "level": "Commodity Board",
+      "department": "Coffee Board, Ministry of Commerce & Industry",
+      "category": "Replanting / Irrigation subsidy",
+      "description": "Development support for coffee in traditional areas (including Wayanad): replanting and water augmentation (wells, ponds, sprinklers).",
+      "purpose": "Helps small coffee growers replant old bushes and secure water for blossom irrigation.",
+      "benefit": "Replanting: 40% of unit cost (unit cost Rs 2,75,000/ha Arabica, Rs 2,00,000/ha Robusta), paid in two instalments; SC/ST growers up to 4 ha get 10% extra. Water augmentation (tanks, wells, sprinklers/drip): 40% of unit cost, up to Rs 2,50,000 per grower; SC/ST extra 10%.",
+      "eligibility": "Small coffee growers with holdings up to 10 ha. Replanting only for old/low-yield coffee (Arabica 25+ yrs, Robusta 40+ yrs, Arabica dwarfs 15+ yrs).",
+      "how_to_apply": [
+        "Get a Technical Feasibility Report from the Coffee Board extension office.",
+        "Apply online on the Coffee Board portal within the deadline.",
+        "Complete the work; claim is verified and subsidy paid in instalments."
+      ],
+      "crops": [
+        "Coffee"
+      ],
+      "districts": [
+        "Wayanad",
+        "Idukki",
+        "Palakkad"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land records",
+        "Coffee Board registration",
+        "Bank passbook",
+        "Technical Feasibility Report"
+      ],
+      "application_url": "https://coffeeboard.gov.in",
+      "source_url": "https://myscheme.gov.in/schemes/dsctawa",
+      "keywords": [
+        "coffee",
+        "kappi",
+        "replant coffee",
+        "well",
+        "pond",
+        "sprinkler",
+        "blossom",
+        "coffee board",
+        "water"
+      ],
+      "verify_note": "Scheme period ends with 15th Finance Commission cycle (2025-26; Coffee Board news mentions up to 2026-27).",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/dsctar",
+        "https://www.myscheme.gov.in/schemes/dsctawa"
+      ]
+    },
+    {
+      "name": "Tea Board - Tea Development & Promotion Scheme (Small Tea Growers)",
+      "level": "Commodity Board",
+      "department": "Tea Board, Ministry of Commerce & Industry",
+      "category": "Replanting / Machinery subsidy",
+      "description": "Support for small tea growers for replanting old bushes, mechanisation and forming SHGs / FPOs.",
+      "purpose": "Raises productivity and income of small tea growers in Idukki and Wayanad.",
+      "benefit": "Subsidy of 25% of the cost of replanting old tea bushes and of rejuvenation pruning, plus support for mechanisation and SHG/FPO collection and processing infrastructure.",
+      "eligibility": "Small tea growers (up to 10.12 ha) with Tea Board registration / smart card, preferably members of an SHG or FPO.",
+      "how_to_apply": [
+        "Register with the Tea Board and get a small grower identity card.",
+        "Apply through the Tea Board regional office or online portal when the component is open.",
+        "Assistance is paid after verification."
+      ],
+      "crops": [
+        "Tea"
+      ],
+      "districts": [
+        "Idukki",
+        "Wayanad"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Tea Board registration / smart card",
+        "Land records",
+        "Bank passbook"
+      ],
+      "application_url": "https://www.teaboard.gov.in",
+      "source_url": "https://www.teaboard.gov.in",
+      "keywords": [
+        "tea",
+        "thaeyila",
+        "chaya",
+        "tea board",
+        "plucking machine",
+        "small grower",
+        "replant tea"
+      ],
+      "verify_note": "Current per-hectare unit costs not found.",
+      "verification": "partly confirmed",
+      "verified_from": [
+        "https://onlineapps.teaboard.gov.in/tms/Appsdownload.aspx",
+        "Commerce Ministry reply 2026"
+      ]
+    },
+    {
+      "name": "Coconut Development Board - Area Expansion Programme",
+      "level": "Commodity Board",
+      "department": "Coconut Development Board, Ministry of Agriculture & Farmers Welfare",
+      "category": "New planting subsidy",
+      "description": "Assistance for planting new coconut gardens with quality seedlings.",
+      "purpose": "Helps farmers expand coconut area with good planting material.",
+      "benefit": "Rs 56,000 per hectare from 2025-26 (raised from Rs 6,500), released in two equal annual instalments.",
+      "eligibility": "Farmers planting quality coconut seedlings on new area; reported minimum 0.08 ha (20 cents) and maximum 2 ha per beneficiary.",
+      "how_to_apply": [
+        "Apply to the Coconut Development Board (or through Krishi Bhavan) before / after planting as per operational guidelines.",
+        "Field verification of planted seedlings.",
+        "Subsidy credited in instalments."
+      ],
+      "crops": [
+        "Coconut"
+      ],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook",
+        "Seedling purchase bill"
+      ],
+      "application_url": "https://coconutboard.gov.in",
+      "source_url": "https://coconutboard.gov.in/docs/operationalguidelines-aep.pdf",
+      "keywords": [
+        "coconut",
+        "thengu",
+        "new coconut",
+        "plant coconut",
+        "seedlings",
+        "thai",
+        "cdb"
+      ],
+      "verify_note": "Min/max area from a secondary summary; older guidelines said 0.10-4 ha.",
+      "verification": "confirmed",
+      "verified_from": [
+        "https://eparlib.sansad.in/bitstream/123456789/3015921/1/AU379_BCJLhf.pdf",
+        "https://coconutboard.gov.in/docs/operationalguidelines-aep.pdf"
+      ]
+    },
+    {
+      "name": "Coconut Development Board - Replanting & Rejuvenation of Coconut Gardens",
+      "level": "Commodity Board",
+      "department": "Coconut Development Board, Ministry of Agriculture & Farmers Welfare",
+      "category": "Replanting subsidy",
+      "description": "Removal of old, diseased or unproductive palms, replanting with quality seedlings and rejuvenation of existing gardens.",
+      "purpose": "Restores productivity of gardens hit by root wilt and old age.",
+      "benefit": "Cutting and removal of old/diseased palms: Rs 500 per palm for the first 20 palms and Rs 250 per palm after that, up to Rs 13,000 per ha. Replanting: Rs 20 per seedling. Rejuvenation: Rs 15,000 per ha in two instalments of Rs 7,500.",
+      "eligibility": "Owner-cultivators in the selected contiguous areas (CPS / ward / panchayat), up to 4 ha per farmer. Palms yielding under 10 nuts a year are removed; replanting must be done within 12 months of uprooting.",
+      "how_to_apply": [
+        "Apply through Krishi Bhavan / CDB when the programme is open in your area.",
+        "Officers mark palms to be cut; replant with quality seedlings.",
+        "Subsidy is released after verification."
+      ],
+      "crops": [
+        "Coconut"
+      ],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Land tax receipt",
+        "Bank passbook"
+      ],
+      "application_url": "https://coconutboard.gov.in/RRSite-Details.aspx",
+      "source_url": "https://coconutboard.gov.in/RRSite-Details.aspx",
+      "keywords": [
+        "coconut",
+        "root wilt",
+        "old coconut",
+        "diseased palm",
+        "cut and replant",
+        "thengu",
+        "kaattuveezhcha"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://coconutboard.gov.in/RRSite-Details.aspx"
+      ]
+    },
+    {
+      "name": "Kera Suraksha Insurance Scheme (Coconut Climbers)",
+      "level": "Commodity Board",
+      "department": "Coconut Development Board",
+      "category": "Insurance",
+      "description": "Accident insurance for coconut tree climbers, neera technicians, harvesters and coconut labourers.",
+      "purpose": "Protects coconut workers and their families against accidents during work.",
+      "benefit": "Accident cover: Rs 7,00,000 for death or permanent total disability, Rs 3,50,000 for permanent partial disability, hospital expenses up to Rs 2,00,000, ambulance Rs 3,500, weekly compensation up to Rs 21,000, bystander Rs 3,000 and funeral Rs 5,500. First-year premium is fully paid by the Board for trainees.",
+      "eligibility": "Coconut tree climbers, neera technicians, coconut harvesters and trainees aged 18 to 65.",
+      "how_to_apply": [
+        "Submit the application in the prescribed format to the Coconut Development Board with mandatory documents.",
+        "Pay your share of the premium by demand draft or online.",
+        "Report any accident to the Board within 72 hours and submit the claim form with documents."
+      ],
+      "crops": [
+        "Coconut"
+      ],
+      "districts": [
+        "All districts of Kerala"
+      ],
+      "documents": [
+        "Aadhaar",
+        "Age proof",
+        "Bank passbook"
+      ],
+      "application_url": "https://www.myscheme.gov.in/schemes/ksis",
+      "source_url": "https://www.myscheme.gov.in/schemes/ksis",
+      "keywords": [
+        "coconut climber",
+        "accident",
+        "fall from tree",
+        "thengu kayattam",
+        "worker insurance",
+        "labour"
+      ],
+      "verify_note": null,
+      "verification": "confirmed",
+      "verified_from": [
+        "https://www.myscheme.gov.in/schemes/ksis"
+      ]
+    }
+  ]
+}

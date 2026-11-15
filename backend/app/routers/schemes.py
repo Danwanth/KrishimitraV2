@@ -14,14 +14,18 @@ TABLE = "government_schemes"
 
 class SchemeIn(BaseModel):
     name: str = Field(min_length=3, max_length=300)
+    level: str | None = None
     description: str | None = None
+    purpose: str | None = None
     department: str | None = None
     category: str | None = None
     benefit: str | None = None
     eligibility: str | None = None
+    how_to_apply: list[str] = []
     crops: list[str] = []
     districts: list[str] = []
     documents: list[str] = []
+    keywords: list[str] = []
     application_url: str | None = None
     source_url: str | None = None
     is_active: bool = True
@@ -29,14 +33,18 @@ class SchemeIn(BaseModel):
 
 class SchemeUpdate(BaseModel):
     name: str | None = Field(default=None, min_length=3, max_length=300)
+    level: str | None = None
     description: str | None = None
+    purpose: str | None = None
     department: str | None = None
     category: str | None = None
     benefit: str | None = None
     eligibility: str | None = None
+    how_to_apply: list[str] | None = None
     crops: list[str] | None = None
     districts: list[str] | None = None
     documents: list[str] | None = None
+    keywords: list[str] | None = None
     application_url: str | None = None
     source_url: str | None = None
     is_active: bool | None = None
@@ -61,8 +69,11 @@ def recommend_schemes(query: str = Query(default="", max_length=300), farm_id: s
     if farm_id:
         farm = get_farm_or_404(farm_id, user)
         profile.update({"crop_type": farm["crop_type"], "district": farm["district"], "area_ha": farm["area_ha"]})
-    ranked = scheme_recommender.rank_schemes(_active(), profile, query, top_n)
-    return {"success": True, "count": len(ranked), "profile_used": profile, "query": query, "schemes": ranked}
+    schemes = _active()
+    ranked = scheme_recommender.rank_schemes(schemes, profile, query, top_n)
+    understood = scheme_recommender.interpret_query(query, schemes) if query.strip() else None
+    return {"success": True, "count": len(ranked), "profile_used": profile, "query": query,
+            "understood": understood, "schemes": ranked}
 
 
 @router.get("/by-crop/{crop}")
